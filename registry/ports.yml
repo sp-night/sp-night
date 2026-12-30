@@ -1466,6 +1466,161 @@ ports:
           - {t: "● ", r: diagnostic.error}
           - {t: "expected `;`, found `}`", r: ui.fg_dim}
 
+  - slug: neovim
+    name: Neovim
+    group: editor
+    blurb: Treesitter, LSP semantic tokens, diagnostics and diffs, plus lualine and the plugins LazyVim ships — with no setup call.
+    homepage: https://neovim.io/
+    repo: https://github.com/sp-night/neovim
+    install: ~/.config/nvim/colors/sp_night_{flavor}.lua
+    activate: vim.cmd.colorscheme("sp_night_{flavor}")
+    note: >-
+      The colours are 24-bit. Neovim turns them on by itself in a terminal that
+      supports them; if yours does not say so, set `vim.o.termguicolors = true`.
+    template: neovim.lua.tmpl
+    mapping_closer: what the language server has to say
+    key_label: highlight group
+
+    install_guide: |-
+      The repository is a plugin, so any plugin manager installs it. With
+      [lazy.nvim](https://github.com/folke/lazy.nvim):
+
+      ```lua
+      {
+        "sp-night/neovim",
+        name = "sp-night",
+        lazy = false,
+        priority = 1000,
+        config = function()
+          vim.cmd.colorscheme("sp_night_noite")
+        end,
+      }
+      ```
+
+      With LazyVim, let it pick the colorscheme:
+
+      ```lua
+      return {
+        { "sp-night/neovim", name = "sp-night", lazy = false, priority = 1000 },
+        { "LazyVim/LazyVim", opts = { colorscheme = "sp_night_noite" } },
+      }
+      ```
+
+      With the `vim.pack` built into Neovim 0.12:
+
+      ```lua
+      vim.pack.add({ { src = "https://github.com/sp-night/neovim", name = "sp-night" } })
+      vim.cmd.colorscheme("sp_night_noite")
+      ```
+
+      No plugin manager? Each flavour is one self-contained file:
+
+      ```sh
+      mkdir -p ~/.config/nvim/colors
+      curl -Lo ~/.config/nvim/colors/sp_night_noite.lua \
+        https://raw.githubusercontent.com/sp-night/neovim/main/colors/sp_night_noite.lua
+      ```
+
+      lualine follows on its own while its `theme` is `"auto"`, which is the
+      default. The single file does not include that part.
+
+      > [!TIP]
+      > To change one group, set it after the colorscheme:
+      > `vim.api.nvim_set_hl(0, "Comment", { italic = false, fg = "#808080" })`,
+      > inside a `ColorScheme` autocommand if you switch flavours.
+
+    mapping:
+      - key: "`Normal` / `NormalFloat`"
+        role: "`ui.bg` / `ui.float`"
+        meaning: the buffer is *laje*, and anything floating drops into the *vão*
+      - key: "`CursorLine` / `Visual`"
+        role: "`ui.line` / `ui.selection`"
+        meaning: concrete under the line, *vidro* under the selection
+      - key: "`Search` / `CurSearch`"
+        role: "`ui.match` on `ui.match_bg` / `ui.accent`"
+        meaning: every hit in *táxi*, the one you are on in *sódio*
+      - key: "`LineNr` / `CursorLineNr`"
+        role: "`ui.fg_muted` / `ui.fg`"
+        meaning: the gutter recedes, the line you are on does not
+      - key: "`@keyword` / `@function` / `@type` / `@string`"
+        role: "`syntax.*`"
+        meaning: the same accents every SP Night port gives these
+      - key: "`@lsp.type.*`"
+        role: "`syntax.*`"
+        meaning: the server only repaints what treesitter could not know
+      - key: "`DiagnosticUnderline*`"
+        role: "`diagnostic.*`"
+        meaning: undercurled, so the code under an error keeps its colours
+      - key: "`LspInlayHint` / `BlinkCmpGhostText`"
+        role: "`ui.fg_muted`"
+        meaning: what you did not type stays quieter than what you did
+      - key: "`DiffAdd` / `DiffChange` / `DiffDelete`"
+        role: "`git.added_bg` / `git.modified_bg` / `git.removed_bg`"
+        meaning: the lawn, the crosswalk and the brick, each measured against every colour of code
+      - key: "`DiffText` / `GitSigns*Inline`"
+        role: "`git.added_word` / `git.modified_word` / `git.removed_word`"
+        meaning: the words that changed inside the line, one step stronger
+      - key: "`LspKind*`"
+        role: "`syntax.*`"
+        meaning: an icon in the completion menu matches the word in the code
+      - key: lualine's mode
+        role: "`ui.cursor` / `diagnostic.ok` / `ui.accent_alt`"
+        meaning: normal, insert and visual change hue, not brightness
+
+    preview:
+      title: palette.lua
+      frame: editor
+      cursor_line: 5
+      bar:
+        left:
+          - {t: " NORMAL ", r: ui.cursor, b: true}
+          - {t: " main ", r: ui.fg}
+          - {t: " palette.lua", r: ui.fg_dim}
+        right:
+          - {t: "lua  5:12 ", r: ui.fg_dim}
+      swatches:
+        label: syntax roles
+        roles:
+          - syntax.keyword
+          - syntax.function
+          - syntax.type
+          - syntax.parameter
+          - syntax.constant
+          - syntax.builtin
+          - syntax.string
+          - syntax.tag
+          - syntax.comment
+      body:
+        - - {t: "-- The lamp turns the whole city this colour.", r: syntax.comment}
+        - - {t: "local ", r: syntax.keyword}
+          - {t: "M ", r: syntax.variable}
+          - {t: "= ", r: syntax.operator}
+          - {t: "{}", r: syntax.punctuation}
+        - []
+        - - {t: "function ", r: syntax.keyword}
+          - {t: "M.", r: syntax.variable}
+          - {t: "light", r: syntax.function}
+          - {t: "(", r: syntax.punctuation}
+          - {t: "name", r: syntax.parameter}
+          - {t: ", ", r: syntax.punctuation}
+          - {t: "hours", r: syntax.parameter}
+          - {t: ")", r: syntax.punctuation}
+        - - {t: "  if ", r: syntax.conditional}
+          - {t: "hours ", r: syntax.parameter}
+          - {t: "> ", r: syntax.operator}
+          - {t: "18 ", r: syntax.number}
+          - {t: "then", r: syntax.conditional}
+        - - {t: "    print", r: syntax.builtin}
+          - {t: "(", r: syntax.punctuation}
+          - {t: "\"sódio on", r: syntax.string}
+          - {t: "\\n", r: syntax.escape}
+          - {t: "\"", r: syntax.string}
+          - {t: ")", r: syntax.punctuation}
+        - - {t: "    return ", r: syntax.keyword}
+          - {t: "true", r: syntax.boolean}
+        - - {t: "  end", r: syntax.conditional}
+        - - {t: "end", r: syntax.keyword}
+
   - slug: tmux
     name: Tmux
     group: multiplexer
