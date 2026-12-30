@@ -125,6 +125,21 @@ jobs:
           path: port
           token: ${{ secrets.PORTS_TOKEN }}
 
+      # A port enters the catalogue with the release that teaches the engine about
+      # it, and its own first pull request can only go green after that release.
+      # Until it merges there is no mapping on main, so there is nothing to
+      # regenerate, and that is not a failure.
+      - name: does the port have a mapping yet
+        id: mapping
+        working-directory: port
+        run: |
+          if compgen -G '*.tmpl' > /dev/null; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::${{ matrix.port }} has no template on main yet; skipping"
+          fi
+
       - uses: actions/setup-go@v7
         with:
           go-version: "1.26"
@@ -140,11 +155,12 @@ jobs:
       # port's CI honest — it installs the pinned version and checks the files
       # against it, so the two can never be measured apart.
       - name: pin the engine this regeneration used
-        if: ${{ inputs.version != '' }}
+        if: ${{ inputs.version != '' && steps.mapping.outputs.found == 'true' }}
         working-directory: port
         run: '"$RUNNER_TEMP/spn" pin ${{ inputs.version }}'
 
       - name: regenerate
+        if: ${{ steps.mapping.outputs.found == 'true' }}
         working-directory: port
         run: |
           set -euo pipefail
@@ -154,6 +170,7 @@ jobs:
           "$RUNNER_TEMP/spn" preview ${{ matrix.port }}
 
       - name: open a pull request
+        if: ${{ steps.mapping.outputs.found == 'true' }}
         uses: peter-evans/create-pull-request@v8
         with:
           path: port

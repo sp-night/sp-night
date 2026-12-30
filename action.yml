@@ -22,8 +22,8 @@ inputs:
     required: false
   template:
     description: >-
-      Template to read the constraint from. Omit to use the only *.tmpl in the
-      working directory.
+      Template to read the constraint from. Omit to use every *.tmpl in the
+      working directory; they have to agree on the version.
     required: false
   working-directory:
     description: Directory to look for the template in.
@@ -50,32 +50,42 @@ runs:
 
         constraint=""
         if [ -z "${WANT}" ]; then
-          tmpl="${TEMPLATE}"
-          if [ -z "$tmpl" ]; then
-            # shellcheck disable=SC2012
-            count=$(ls -1 ./*.tmpl 2>/dev/null | wc -l)
-            if [ "$count" -ne 1 ]; then
-              echo "::error::found $count *.tmpl files; pass the template input" >&2
-              exit 1
-            fi
-            tmpl=$(ls -1 ./*.tmpl)
+          if [ -n "${TEMPLATE}" ]; then
+            templates=("${TEMPLATE}")
+          else
+            shopt -s nullglob
+            templates=(./*.tmpl)
+            shopt -u nullglob
           fi
-          # The frontmatter is the first --- block; take spn.version from it.
-          constraint=$(awk '
-            NR==1 && $0!="---" { exit }
-            NR==1 { infm=1; next }
-            infm && $0=="---" { exit }
-            infm && /^[[:space:]]+version:[[:space:]]*/ {
-              sub(/^[[:space:]]+version:[[:space:]]*/, "")
-              gsub(/^"|"$|^'"'"'|'"'"'$/, "")
-              print; exit
-            }
-          ' "$tmpl")
-          if [ -z "$constraint" ]; then
-            echo "::error::$tmpl declares no spn.version in its frontmatter" >&2
+          if [ "${#templates[@]}" -eq 0 ]; then
+            echo "::error::found no *.tmpl file; pass the template input" >&2
             exit 1
           fi
-          echo "constraint from $tmpl: $constraint"
+          # A port may map more than one file (an editor and its statusline). One
+          # engine generates them all, so they have to agree on which.
+          for tmpl in "${templates[@]}"; do
+            # The frontmatter is the first --- block; take spn.version from it.
+            found=$(awk '
+              NR==1 && $0!="---" { exit }
+              NR==1 { infm=1; next }
+              infm && $0=="---" { exit }
+              infm && /^[[:space:]]+version:[[:space:]]*/ {
+                sub(/^[[:space:]]+version:[[:space:]]*/, "")
+                gsub(/^"|"$|^'"'"'|'"'"'$/, "")
+                print; exit
+              }
+            ' "$tmpl")
+            if [ -z "$found" ]; then
+              echo "::error::$tmpl declares no spn.version in its frontmatter" >&2
+              exit 1
+            fi
+            if [ -n "$constraint" ] && [ "$found" != "$constraint" ]; then
+              echo "::error::$tmpl asks for spn $found, another template asks for $constraint" >&2
+              exit 1
+            fi
+            constraint="$found"
+          done
+          echo "constraint from ${templates[*]}: $constraint"
         fi
 
         resolve() { # resolve <constraint>
