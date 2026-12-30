@@ -20,11 +20,23 @@ on:
 permissions:
   contents: read
   issues: write
+  # Only to re-enable this workflow; see the first step.
+  actions: write
 
 jobs:
   drift:
     runs-on: ubuntu-latest
     steps:
+      # GitHub disables a schedule after 60 days without a commit, and a quiet
+      # repository is exactly when nobody would notice. It happened here on
+      # 2026-12-08. Enabling the workflow again restarts that clock. A failure
+      # must not hide the drift report, hence continue-on-error.
+      - name: keep the schedule alive
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/drift.yml/enable"
+
       - name: check out the engine
         uses: actions/checkout@v7
 
