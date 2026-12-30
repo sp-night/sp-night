@@ -57,7 +57,7 @@ func mappingStub(p registry.Port, spnVersion string) string {
 		fmt.Fprintf(&b, "# enable:  {{ .Activate }}\n")
 	}
 	fmt.Fprintf(&b, "\n")
-	fmt.Fprintf(&b, "# Write the mapping below. Ask for a role, never a colour:\n")
+	fmt.Fprintf(&b, "# Write the mapping below. Ask for a role, never a color:\n")
 	fmt.Fprintf(&b, "#\n")
 	fmt.Fprintf(&b, "#   ✗  background = {{ \"{{\" }} .C.laje }}        the palette directly\n")
 	fmt.Fprintf(&b, "#   ✓  background = {{ \"{{\" }} .R.ui.bg }}      the role\n")
@@ -124,7 +124,7 @@ assets/*.svg linguist-generated=true
 README.md linguist-generated=true
 
 # The mapping is the one hand-written file, but a Go template is not this
-# repository's language. A colourscheme port does not have one.
+# repository's language. A colorscheme port does not have one.
 *.tmpl linguist-detectable=false
 `, p.Template)
 }

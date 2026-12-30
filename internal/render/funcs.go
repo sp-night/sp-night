@@ -11,14 +11,14 @@ import (
 
 // Funcs are the helpers available in a template.
 //
-// They exist so a mapping never has to compute a colour by hand. Every app
-// wants the same colours in a different notation — bare hex, "r, g, b", an SGR
+// They exist so a mapping never has to compute a color by hand. Every app
+// wants the same colors in a different notation — bare hex, "r, g, b", an SGR
 // escape, alpha at the front or the back — and a port should be spelling out
 // which role a key gets, not converting between formats.
 //
 // The hex arguments come from .R, which Palette.Validate has already proved
 // parseable, so a failure here means a template passed something that is not a
-// colour at all. Failing loudly beats emitting a silently wrong file.
+// color at all. Failing loudly beats emitting a silently wrong file.
 var Funcs = template.FuncMap{
 	// --- notation ---
 	"nohash": func(s string) string { return strings.TrimPrefix(s, "#") },

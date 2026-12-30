@@ -30,7 +30,7 @@ func runPalette(args []string) error {
 	fs := flag.NewFlagSet("palette", flag.ContinueOnError)
 	dir := paletteFlag(fs)
 	asJSON := fs.Bool("json", false, "print the contract as JSON instead of a table")
-	roles := fs.Bool("roles", false, "print the resolved role layer instead of the colours")
+	roles := fs.Bool("roles", false, "print the resolved role layer instead of the colors")
 	if err := parseArgs(fs, args); err != nil {
 		return err
 	}
@@ -52,7 +52,7 @@ func runPalette(args []string) error {
 }
 
 func printColors(pal *theme.Palette) {
-	fmt.Printf("%s · %d flavours · %d colours\n", pal.Label, len(pal.Flavors), len(pal.Order))
+	fmt.Printf("%s · %d flavours · %d colors\n", pal.Label, len(pal.Flavors), len(pal.Order))
 
 	// One column per flavour, in declaration order.
 	fmt.Printf("\n%-15s", "")

@@ -1,7 +1,7 @@
 # The SP Night spec
 
 This document exists to answer one question: **when I port the theme to a new
-platform, which colour goes where?** Without a written answer every port becomes
+platform, which color goes where?** Without a written answer every port becomes
 a different interpretation of the theme — that is how the Dracula ports drifted
 apart from each other.
 
@@ -11,14 +11,14 @@ This copy is the one the tool enforces.
 ## The three layers
 
 ```
-palette/sp_night.json     29 colours per flavour. São Paulo names.
+palette/sp_night.json     29 colors per flavour. São Paulo names.
         ↓
 palette/roles.json        semantic roles → a palette key
         ↓
 <app>.tmpl                asks for a role, never the raw palette
 ```
 
-**Hard rule: a mapping never references a palette colour directly.**
+**Hard rule: a mapping never references a palette color directly.**
 
 ```
 ✗  palette = 4={{ .C.marginal }}
@@ -41,13 +41,13 @@ itself styles still uses a role.
 ## The palette
 
 The four bands below are not headings in this document — they are the `groups`
-block of `sp_night.json`, and they **partition** the palette: every colour
+block of `sp_night.json`, and they **partition** the palette: every color
 belongs to exactly one band, and the tool refuses a palette where one is
 missing, doubled or unknown.
 
 They are data rather than Go because the website vendors the contract and
 publishes it. When the partition lived in the tool, the site had to re-type it,
-and a colour the palette declared but the site's copy did not know about
+and a color the palette declared but the site's copy did not know about
 disappeared from the published palette with nothing failing anywhere. `accents`
 and `vivo` are the two bands the audit addresses by name; the rest of a band is
 its label and its members.
@@ -73,10 +73,10 @@ lets one mapping serve every flavour.
 | `faixa`, `faixa_forte` | a modified line, and the modified words in it | a worn crosswalk |
 | `tijolo`, `tijolo_forte` | a removed line, and the removed words in it | exposed brick |
 
-An editor paints these **behind** code that keeps its syntax colours, so every
-text colour has to be readable on them. That is why they are declared here and
+An editor paints these **behind** code that keeps its syntax colors, so every
+text color has to be readable on them. That is why they are declared here and
 not mixed in a template: a mix is a surface nobody measures. A target that can
-only colour the text of a diff uses `git.added` and its siblings instead.
+only color the text of a diff uses `git.added` and its siblings instead.
 
 `faixa_forte` is also `ui.match_bg`, the surface under a search hit.
 
@@ -105,7 +105,7 @@ only colour the text of a diff uses `git.added` and its siblings instead.
 ### Bright ANSI
 
 The six terminal brights (`brasa_vivo`, `taxi_vivo`, `ibira_vivo`,
-`sereno_vivo`, `marginal_vivo`, `temporal_vivo`) are the same colour with +0.06
+`sereno_vivo`, `marginal_vivo`, `temporal_vivo`) are the same color with +0.06
 Oklch lightness — hue and chroma untouched. Bold text in a terminal uses bright;
 if bright equals normal, that information disappears. They live in the palette
 rather than being derived in a template, so they pass the same contrast audit as
@@ -113,7 +113,7 @@ everything else.
 
 `fg_vivo` is that same lift applied to the text ramp, and it exists for the same
 reason. A target that separates default text from **bold** default text —
-Alacritty's `colors.primary.bright_foreground`, kitty's bold font colour — had
+Alacritty's `colors.primary.bright_foreground`, kitty's bold font color — had
 nothing above `ui.fg` to point at, so a mapping had to write `fg` into both keys
 and claim a lift that was not there. `ui.fg_bright` names it, and
 `ansi.bright_white` resolves to it. `ansi.white` stays `fg_dim`: the ANSI table
@@ -125,8 +125,8 @@ For the text ramp +0.06 is the ceiling, not an inherited constant. `fg` in
 starts to fall (0.028 → 0.023). At +0.06 all three flavours land the lift exactly
 with chroma intact — measured, which is what decided the value.
 
-`sodio` is the signature colour: cursor, active border, active workspace, clock,
-title. If a port needs "the theme's colour", that is it — **in a terminal or a
+`sodio` is the signature color: cursor, active border, active workspace, clock,
+title. If a port needs "the theme's color", that is it — **in a terminal or a
 bar**. In an application widget (selection and focus in GTK/Qt/KDE) the accent is
 `ui.accent_alt`, blue: an orange system accent makes a whole file manager look
 like a warning. Tokyo Dark makes the same split, and its primary was always blue.
@@ -139,7 +139,7 @@ They exist for the interface, not the terminal.
 **Syntax** — the logic is: *what the code does* gets blue-cyan, *what the code
 is* gets purple-orange, *literal data* gets green-orange.
 
-| role | colour |
+| role | color |
 |---|---|
 | keyword, conditional, repeat | `marginal` |
 | function, method, operator | `sereno` |
@@ -152,7 +152,7 @@ is* gets purple-orange, *literal data* gets green-orange.
 | variable, property, field | `fg` |
 | comment, punctuation | `fg_dim` |
 
-Variables stay `fg` on purpose. A theme where everything is coloured has no
+Variables stay `fg` on purpose. A theme where everything is colored has no
 hierarchy — the eye needs a rest, and the ordinary identifier is the largest
 volume of text on screen.
 
@@ -209,7 +209,7 @@ build** when one falls short. The floor depends on what the surface is:
 | surface | floor | why |
 |---|---|---|
 | `laje`, `vao`, `concreto` | 4.5:1 (AA) | where you read code for hours |
-| `vidro` | 4.5:1 (AA) | a selection keeps its syntax colours, and gets read |
+| `vidro` | 4.5:1 (AA) | a selection keeps its syntax colors, and gets read |
 | the six diff surfaces | 4.5:1 (AA) | whole reviews are read on them |
 | `fg_muted` on `laje`, `vao`, `concreto` | 4.5:1 (AA) | line numbers, inlay hints, ghost text: quiet, still text |
 | `fg_muted` on `vidro` and the diffs | 3.0:1 | already secondary, on a surface that is already marked |
@@ -231,21 +231,21 @@ luminance on `laje`, separable by hue alone.
 
 ΔE alone is not a usable threshold. In an eight-accent palette covering the hue
 circle, neighbouring hues land naturally at ΔE 0.07–0.09 in Oklab; demanding more
-of every pair would be demanding a palette with fewer colours. Measured across
+of every pair would be demanding a palette with fewer colors. Measured across
 the flavours, the genuinely confusable pairs are not the ones with the smallest
 ΔE — they are the ones with the smallest **ΔL**.
 
 The rule: a perceptually neighbouring pair (ΔE < 0.10) has to separate by
 lightness (ΔL ≥ 0.04). That is what keeps the two distinguishable in greyscale —
-and, for the same reason, for someone with a colour vision deficiency.
+and, for the same reason, for someone with a color vision deficiency.
 
-### Colour vision deficiency
+### Color vision deficiency
 
 `spn check -v` also simulates protanopia, deuteranopia and tritanopia (Viénot
 1999 matrices) and reports how many accent pairs sit too close for each.
 
 This is a **diagnostic, not a gate**, for a concrete reason: separating eight
-accents under colour blindness, keeping the palette's smoky character, and
+accents under color blindness, keeping the palette's smoky character, and
 clearing AA on a dark background is an overdetermined system. A search over hue,
 chroma and lightness finds solutions with much better separation, but all of them
 get there by moving the theme somewhere else — yellow drops to olive, red becomes
@@ -262,19 +262,19 @@ normal vision. Under deuteranopia the pairs that collapse are the *distant* ones
 red and green land in the same place. One does not cover the other, which is why
 both measurements coexist.
 
-It is a warning, not a failure: these are the theme's identity colours, and the
+It is a warning, not a failure: these are the theme's identity colors, and the
 decision to repaint them is the maintainer's. The accents' lightness ladder keeps
 the list empty today.
 
-Run `spn check` before touching a colour.
+Run `spn check` before touching a color.
 
-## Adding a colour
+## Adding a color
 
 1. Add it to `colors` in **every** flavour, and to `meaning`.
 2. Add it to the band it belongs to in `groups`.
 3. `spn check`, then `go test ./...`.
 
-Step 2 is not optional bookkeeping: a colour outside every band fails
+Step 2 is not optional bookkeeping: a color outside every band fails
 validation, because anything that walks the palette walks the bands. If it is
 text or an accent, decide the floor it has to clear — `internal/audit` names the
 keys it measures — and if it is a `_vivo`, it lifts its base by 0.06 Oklch
@@ -291,7 +291,7 @@ to keep in step.
 A new flavour has to distinguish itself from the existing ones by **hue**, not
 only by lightness. `garoa` and `noite` are the example: the first version of
 garoa was noite with the blacks raised, and of ΔE 0.034 between the surfaces,
-0.033 was ΔL — the same colour, lighter. Pulling the grey towards blue (Oklab B
+0.033 was ΔL — the same color, lighter. Pulling the grey towards blue (Oklab B
 from −0.005 to −0.017) raised Δchroma 7× and dropped ΔL: they became two
 atmospheres rather than two brightnesses.
 

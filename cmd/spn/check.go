@@ -12,7 +12,7 @@ import (
 func runCheck(args []string) error {
 	fs := flag.NewFlagSet("check", flag.ContinueOnError)
 	dir := paletteFlag(fs)
-	verbose := fs.Bool("v", false, "also list the passing pairs and the colour vision summary")
+	verbose := fs.Bool("v", false, "also list the passing pairs and the color vision summary")
 	asJSON := fs.Bool("json", false, "print what the audit measures and the policy it measures against, as data")
 	if err := parseArgs(fs, args); err != nil {
 		return err
@@ -33,7 +33,7 @@ func runCheck(args []string) error {
 		return enc.Encode(audit.Summarise(pal))
 	}
 
-	fmt.Printf("%s · %d flavours · %d colours\n", pal.Label, len(pal.Flavors), len(pal.Order))
+	fmt.Printf("%s · %d flavours · %d colors\n", pal.Label, len(pal.Flavors), len(pal.Order))
 
 	if failures := audit.All(pal, os.Stdout, *verbose); failures > 0 {
 		return fmt.Errorf("%d pair(s) below the contrast floor", failures)

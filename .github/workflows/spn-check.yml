@@ -55,7 +55,7 @@ jobs:
           spn-version: ${{ inputs.spn-version }}
           working-directory: ${{ inputs.working-directory }}
 
-      # The rule the project rests on: a mapping asks for a role, never a colour.
+      # The rule the project rests on: a mapping asks for a role, never a color.
       - name: mapping asks for roles
         working-directory: ${{ inputs.working-directory }}
         run: spn lint

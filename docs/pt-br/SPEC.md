@@ -10,7 +10,7 @@ As mesmas regras estão publicadas em [sp-night.github.io/spec](https://sp-night
 ## As três camadas
 
 ```
-palette/sp_night.json     29 colours per flavour. São Paulo names.
+palette/sp_night.json     29 colors per flavour. São Paulo names.
         ↓
 palette/roles.json        semantic roles → a palette key
         ↓
@@ -182,7 +182,7 @@ Contraste contra o fundo não basta. Dois acentos podem passar no AA com folga e
 
 A regra: um par perceptualmente vizinho (ΔE < 0.10) precisa se separar pela luminosidade (ΔL ≥ 0.04). É isso que mantém os dois distinguíveis em escala de cinza e, pelo mesmo motivo, para quem tem deficiência na visão de cores.
 
-<a id="colour-vision-deficiency"></a>
+<a id="color-vision-deficiency"></a>
 
 ### Deficiência na visão de cores
 
@@ -202,7 +202,7 @@ Ela tem um ponto cego que vale conhecer: só examina pares de matiz vizinho na v
 
 Rode `spn check` antes de mexer em uma cor.
 
-<a id="adding-a-colour"></a>
+<a id="adding-a-color"></a>
 
 ## Adicionar uma cor
 

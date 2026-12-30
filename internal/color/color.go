@@ -1,4 +1,4 @@
-// Package color is the colour maths the SP Night audits are built on: sRGB,
+// Package color is the color maths the SP Night audits are built on: sRGB,
 // WCAG relative luminance and contrast, and Oklab/Oklch for the questions
 // contrast cannot answer.
 package color
@@ -10,7 +10,7 @@ import (
 	"strings"
 )
 
-// RGB is an 8-bit-per-channel sRGB colour.
+// RGB is an 8-bit-per-channel sRGB color.
 type RGB struct{ R, G, B uint8 }
 
 // ParseHex reads "#rrggbb" (the leading # is optional).
@@ -37,7 +37,7 @@ func MustParseHex(s string) RGB {
 	return c
 }
 
-// Hex renders the colour as "#rrggbb", lowercase.
+// Hex renders the color as "#rrggbb", lowercase.
 func (c RGB) Hex() string { return fmt.Sprintf("#%02x%02x%02x", c.R, c.G, c.B) }
 
 // linear converts an sRGB channel to linear light (WCAG 2.x).
@@ -65,7 +65,7 @@ func (c RGB) Luminance() float64 {
 	return 0.2126*linear(c.R) + 0.7152*linear(c.G) + 0.0722*linear(c.B)
 }
 
-// Contrast is the WCAG contrast ratio between two colours, 1.0 to 21.0.
+// Contrast is the WCAG contrast ratio between two colors, 1.0 to 21.0.
 func Contrast(a, b RGB) float64 {
 	la, lb := a.Luminance(), b.Luminance()
 	if la < lb {
@@ -83,7 +83,7 @@ func lerp(a, b uint8, t float64) uint8 {
 	return uint8(math.Round(float64(a) + (float64(b)-float64(a))*t))
 }
 
-// Mix interpolates two colours in sRGB space. t=0 returns a, t=1 returns b.
+// Mix interpolates two colors in sRGB space. t=0 returns a, t=1 returns b.
 func Mix(a, b RGB, t float64) RGB {
 	t = clamp01(t)
 	return RGB{lerp(a.R, b.R, t), lerp(a.G, b.G, t), lerp(a.B, b.B, t)}
@@ -96,19 +96,19 @@ func Darken(c RGB, t float64) RGB  { return Mix(c, RGB{0, 0, 0}, t) }
 // --- Oklab ---------------------------------------------------------------
 //
 // WCAG contrast only measures luminance: it tells you whether text is legible
-// on a background, not whether two colours are distinguishable from each
+// on a background, not whether two colors are distinguishable from each
 // other. Two accents can sit at 1.00:1 against each other (identical
 // luminance) and still be obvious — red and green. They can also have
 // neighbouring hues and the same luminance, and then they really are hard to
 // tell apart.
 //
 // Oklab is perceptually uniform: Euclidean distance in it approximates "how
-// different do these colours look".
+// different do these colors look".
 
-// Oklab is a colour in the Oklab perceptual space.
+// Oklab is a color in the Oklab perceptual space.
 type Oklab struct{ L, A, B float64 }
 
-// Oklab converts the colour into Oklab.
+// Oklab converts the color into Oklab.
 func (c RGB) Oklab() Oklab {
 	r, g, b := linear(c.R), linear(c.G), linear(c.B)
 
@@ -125,7 +125,7 @@ func (c RGB) Oklab() Oklab {
 	}
 }
 
-// Distance is the perceptual difference between two colours (ΔE in Oklab).
+// Distance is the perceptual difference between two colors (ΔE in Oklab).
 // For reference: ~0.02 is the threshold of the perceptible side by side; a
 // theme's accents need considerably more than that to avoid being confused
 // with each other across tokens scattered over a screen.
@@ -155,7 +155,7 @@ func Chroma(c RGB) float64 {
 // --- Oklch -> sRGB ------------------------------------------------------
 //
 // Needed to reason in (hue, chroma, lightness) and get back to hex. Picking a
-// colour by nudging an RGB channel is guessing; nudging Oklch is saying "this
+// color by nudging an RGB channel is guessing; nudging Oklch is saying "this
 // blue, a little deeper" and getting exactly that.
 
 func oklabToLinear(o Oklab) (r, g, b float64) {
@@ -176,7 +176,7 @@ func inGamut(o Oklab) bool {
 }
 
 // OklchToRGB converts hue (degrees), chroma and lightness to sRGB, reducing
-// chroma by binary search when the colour falls outside the gamut.
+// chroma by binary search when the color falls outside the gamut.
 func OklchToRGB(hueDeg, chroma, lightness float64) RGB {
 	rad := hueDeg * math.Pi / 180
 	mk := func(c float64) Oklab {
@@ -198,9 +198,9 @@ func OklchToRGB(hueDeg, chroma, lightness float64) RGB {
 	return RGB{delinear(r), delinear(g), delinear(b)}
 }
 
-// --- Colour vision deficiency ------------------------------------------
+// --- Color vision deficiency ------------------------------------------
 //
-// Around 8% of men have some form of colour blindness, almost always on the
+// Around 8% of men have some form of color blindness, almost always on the
 // red-green axis. A theme that separates tokens by hue alone on that axis —
 // green for string, red for tag — collapses for those people. The blue-yellow
 // axis is preserved in protanopia and deuteranopia, and it is also where
@@ -208,7 +208,7 @@ func OklchToRGB(hueDeg, chroma, lightness float64) RGB {
 //
 // Matrices from Viénot, Brettel & Mollon (1999), applied in linear RGB.
 
-// CVDKind is one simulated colour vision deficiency.
+// CVDKind is one simulated color vision deficiency.
 type CVDKind struct {
 	Name   string
 	Matrix [9]float64
@@ -233,7 +233,7 @@ var CVDKinds = []CVDKind{
 	}},
 }
 
-// Simulate returns the colour as perceived with the given deficiency.
+// Simulate returns the color as perceived with the given deficiency.
 func Simulate(c RGB, k CVDKind) RGB {
 	r, g, b := linear(c.R), linear(c.G), linear(c.B)
 	m := k.Matrix

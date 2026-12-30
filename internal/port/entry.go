@@ -82,7 +82,7 @@ func Entry(slug string) string {
 	return b.String()
 }
 
-// ansiStrip is the 16-colour ladder, the default swatch row. Every terminal
+// ansiStrip is the 16-color ladder, the default swatch row. Every terminal
 // port shows it, and a terminal is what most ports are.
 var ansiStrip = []string{
 	"ansi.black", "ansi.red", "ansi.green", "ansi.yellow",
@@ -94,7 +94,7 @@ var ansiStrip = []string{
 // previewBody is the fake session every port starts with: the shape the four
 // shipped previews already converged on. A prompt showing the port's own
 // install, a block that exercises the syntax roles so the preview shows more
-// than two colours, and the audit's own output — which is true, and is the
+// than two colors, and the audit's own output — which is true, and is the
 // claim the project most wants a reader to see.
 func previewBody(slug string) string {
 	var b strings.Builder

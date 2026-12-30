@@ -244,7 +244,7 @@ func runNew(args []string) error {
 	}
 
 	fmt.Printf("\n%s scaffolded. Next:\n", root)
-	fmt.Printf("  1. write the mapping in %s/%s — ask for roles, never colours\n", root, p.Template)
+	fmt.Printf("  1. write the mapping in %s/%s — ask for roles, never colors\n", root, p.Template)
 	fmt.Printf("  2. cd %s && spn gen && spn preview && spn readme\n", root)
 	fmt.Printf("  3. spn lint && spn gen --check\n")
 	return nil

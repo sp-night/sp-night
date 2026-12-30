@@ -40,7 +40,7 @@ func TestEveryPairIsMeasuredPerFlavour(t *testing.T) {
 	}
 }
 
-// A gate that never fails is decoration. Drop a comment colour onto the
+// A gate that never fails is decoration. Drop a comment color onto the
 // background it has to be read against and the audit must catch it.
 func TestGateFailsOnAnUnreadableComment(t *testing.T) {
 	pal := mustLoad(t)
@@ -56,7 +56,7 @@ func TestGateFailsOnAnUnreadableComment(t *testing.T) {
 	rep := Flavor(pal, broken)
 	fails := rep.Failures()
 	if len(fails) == 0 {
-		t.Fatal("audit passed an unreadable comment colour")
+		t.Fatal("audit passed an unreadable comment color")
 	}
 	var sawFgDimOnLaje bool
 	for _, c := range fails {
@@ -86,7 +86,7 @@ func TestOnlyTheBorderIsAWarning(t *testing.T) {
 }
 
 // Selections and diffs used to be held to 3:1, or not measured at all, and that
-// is where an editor became hard to read. Text that keeps its colours on a
+// is where an editor became hard to read. Text that keeps its colors on a
 // surface is held to AA on that surface, comments included.
 func TestSelectionsAndDiffsAreHeldToAA(t *testing.T) {
 	pal := mustLoad(t)

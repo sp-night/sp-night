@@ -75,14 +75,14 @@ func TestOklabLightnessEndpoints(t *testing.T) {
 	}
 }
 
-func TestDistanceIsZeroForSameColour(t *testing.T) {
+func TestDistanceIsZeroForSameColor(t *testing.T) {
 	c := MustParseHex("#6e92de")
 	if d := Distance(c, c); d != 0 {
 		t.Errorf("Distance(c, c) = %.6f, want 0", d)
 	}
 }
 
-// Why the accent-separation rule needs Oklab and not contrast: two colours
+// Why the accent-separation rule needs Oklab and not contrast: two colors
 // built at the same Oklab lightness sit at effectively the same WCAG ratio on
 // any background, so contrast alone cannot tell them apart. Distance can.
 //
@@ -97,7 +97,7 @@ func TestContrastCannotSeparateHuesAtEqualLightness(t *testing.T) {
 
 	ct, cc := Contrast(teal, laje), Contrast(cyan, laje)
 	if math.Abs(ct-cc) > 0.25 {
-		t.Fatalf("equal-lightness colours should have near-equal contrast, got %.2f and %.2f", ct, cc)
+		t.Fatalf("equal-lightness colors should have near-equal contrast, got %.2f and %.2f", ct, cc)
 	}
 	if d := Distance(teal, cyan); d < 0.02 {
 		t.Errorf("Oklab distance %.4f is below the perceptible threshold; these should be separable", d)
@@ -108,12 +108,12 @@ func TestContrastCannotSeparateHuesAtEqualLightness(t *testing.T) {
 }
 
 func TestOklchToRGBStaysInGamut(t *testing.T) {
-	// A wildly out-of-gamut request must come back as a real sRGB colour
+	// A wildly out-of-gamut request must come back as a real sRGB color
 	// rather than wrapping around a channel.
 	for hue := 0.0; hue < 360; hue += 30 {
 		c := OklchToRGB(hue, 0.9, 0.7)
 		if _, err := ParseHex(c.Hex()); err != nil {
-			t.Fatalf("hue %.0f produced an unparseable colour %v", hue, c)
+			t.Fatalf("hue %.0f produced an unparseable color %v", hue, c)
 		}
 	}
 }

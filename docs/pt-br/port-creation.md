@@ -80,7 +80,7 @@ spn registry --registry registry/ports.yml --copy registry/copy.yml
 
 ```sh
 gh repo create sp-night/<slug> --public --license mit \
-  --description "🌃 SP Night for <App> — a dark colour scheme with São Paulo as its reference"
+  --description "🌃 SP Night for <App> — a dark color scheme with São Paulo as its reference"
 ```
 
 O commit inicial traz só o `LICENSE`. Clone-o ao lado dos outros e crie a estrutura:

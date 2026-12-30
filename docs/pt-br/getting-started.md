@@ -56,7 +56,7 @@ Uma dependência, para YAML. A suíte de testes renderiza os mapeamentos dos por
 ## Ver a paleta
 
 ```sh
-spn palette            # every colour, per flavour
+spn palette            # every color, per flavour
 spn palette --roles    # what each role resolves to
 spn check -v           # the contrast audit, pair by pair
 ```

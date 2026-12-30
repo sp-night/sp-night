@@ -33,11 +33,11 @@ func TestEmbeddedContractLoads(t *testing.T) {
 }
 
 // The guard that matters most about the partition, and the one that was
-// missing: a colour every flavour declares but no band lists. Nothing that
+// missing: a color every flavour declares but no band lists. Nothing that
 // walks the groups — the website's published palette, `spn palette`, the
 // previews — would ever show it, and before this check nothing failed either.
 // It has to be an error, not an omission.
-func TestAColourOutsideEveryGroupIsRejected(t *testing.T) {
+func TestAColorOutsideEveryGroupIsRejected(t *testing.T) {
 	p, _ := mustLoad(t)
 
 	orphan := *p
@@ -56,16 +56,16 @@ func TestAColourOutsideEveryGroupIsRejected(t *testing.T) {
 
 	err := orphan.Validate()
 	if err == nil {
-		t.Fatal("Validate accepted a colour that belongs to no group")
+		t.Fatal("Validate accepted a color that belongs to no group")
 	}
 	if !strings.Contains(err.Error(), "poste") {
-		t.Errorf("the error should name the ungrouped colour; got %v", err)
+		t.Errorf("the error should name the ungrouped color; got %v", err)
 	}
 }
 
-// And the mirror: a band naming a colour no flavour declares. That is the
+// And the mirror: a band naming a color no flavour declares. That is the
 // shape of a rename applied to the groups and forgotten in the flavours.
-func TestAGroupNamingAnUnknownColourIsRejected(t *testing.T) {
+func TestAGroupNamingAnUnknownColorIsRejected(t *testing.T) {
 	p, _ := mustLoad(t)
 
 	stale := *p
@@ -78,7 +78,7 @@ func TestAGroupNamingAnUnknownColourIsRejected(t *testing.T) {
 
 	err := stale.Validate()
 	if err == nil {
-		t.Fatal("Validate accepted a group naming a colour no flavour declares")
+		t.Fatal("Validate accepted a group naming a color no flavour declares")
 	}
 	if !strings.Contains(err.Error(), "sodio_antigo") {
 		t.Errorf("the error should name the stale key; got %v", err)
@@ -112,14 +112,14 @@ func TestFlavorLookup(t *testing.T) {
 	}
 }
 
-func TestEveryFlavorDeclaresTheSame29Colours(t *testing.T) {
+func TestEveryFlavorDeclaresTheSame29Colors(t *testing.T) {
 	p, _ := mustLoad(t)
 	if len(p.Order) != 29 {
-		t.Fatalf("palette declares %d colours, want 29", len(p.Order))
+		t.Fatalf("palette declares %d colors, want 29", len(p.Order))
 	}
 	for _, f := range p.Flavors {
 		if len(f.Colors) != len(p.Order) {
-			t.Errorf("flavor %q declares %d colours, want %d", f.ID, len(f.Colors), len(p.Order))
+			t.Errorf("flavor %q declares %d colors, want %d", f.ID, len(f.Colors), len(p.Order))
 		}
 		for _, k := range p.Order {
 			hex, ok := f.Colors[k]
@@ -128,7 +128,7 @@ func TestEveryFlavorDeclaresTheSame29Colours(t *testing.T) {
 				continue
 			}
 			if _, err := color.ParseHex(hex); err != nil {
-				t.Errorf("flavor %q colour %q: %v", f.ID, k, err)
+				t.Errorf("flavor %q color %q: %v", f.ID, k, err)
 			}
 		}
 	}
@@ -148,7 +148,7 @@ func TestOrderMatchesGroupOrder(t *testing.T) {
 	}
 }
 
-func TestEveryRoleResolvesToItsPaletteColour(t *testing.T) {
+func TestEveryRoleResolvesToItsPaletteColor(t *testing.T) {
 	p, r := mustLoad(t)
 	for _, f := range p.Flavors {
 		resolved, err := r.Resolve(f)
@@ -159,7 +159,7 @@ func TestEveryRoleResolvesToItsPaletteColour(t *testing.T) {
 			for role, key := range roles {
 				want := f.Colors[key]
 				if got := resolved[group][role]; got != want {
-					t.Errorf("flavor %q: %s.%s = %s, want %s (colour %q)",
+					t.Errorf("flavor %q: %s.%s = %s, want %s (color %q)",
 						f.ID, group, role, got, want, key)
 				}
 			}
@@ -168,7 +168,7 @@ func TestEveryRoleResolvesToItsPaletteColour(t *testing.T) {
 }
 
 // $comment and $_ are prose in the JSON. If they leaked through as roles, a
-// template ranging over .R would emit them as colours.
+// template ranging over .R would emit them as colors.
 func TestDocKeysAreNotRoles(t *testing.T) {
 	_, r := mustLoad(t)
 	for group, roles := range r {
@@ -203,7 +203,7 @@ func TestFgVivoLiftsFgByTheSameAmountAsAnAccent(t *testing.T) {
 }
 
 // The 16 ANSI slots have owners, so sodio and estaiada have no bright twin;
-// every other accent does, and a bright is the same colour lifted in
+// every other accent does, and a bright is the same color lifted in
 // lightness — not a different hue.
 func TestBrightsLiftTheirAccent(t *testing.T) {
 	p, _ := mustLoad(t)
@@ -263,15 +263,15 @@ func TestTheTwoAccentsAreDistinct(t *testing.T) {
 func TestValidateRejectsABrokenPalette(t *testing.T) {
 	p, _ := mustLoad(t)
 
-	t.Run("missing colour", func(t *testing.T) {
+	t.Run("missing color", func(t *testing.T) {
 		broken := *p
 		broken.Flavors = slices.Clone(p.Flavors)
-		colours := make(map[string]string, len(broken.Flavors[0].Colors))
+		colors := make(map[string]string, len(broken.Flavors[0].Colors))
 		for k, v := range broken.Flavors[0].Colors {
-			colours[k] = v
+			colors[k] = v
 		}
-		delete(colours, "sodio")
-		broken.Flavors[0].Colors = colours
+		delete(colors, "sodio")
+		broken.Flavors[0].Colors = colors
 		if err := broken.Validate(); err == nil {
 			t.Error("Validate accepted a flavour missing sodio")
 		}
@@ -280,19 +280,19 @@ func TestValidateRejectsABrokenPalette(t *testing.T) {
 	t.Run("role pointing nowhere", func(t *testing.T) {
 		broken := Roles{"ui": {"bg": "asfalto"}}
 		if err := broken.Validate(p); err == nil {
-			t.Error("Validate accepted a role naming a colour that does not exist")
+			t.Error("Validate accepted a role naming a color that does not exist")
 		}
 	})
 
 	t.Run("bad hex", func(t *testing.T) {
 		f := p.Flavors[0]
-		colours := map[string]string{}
+		colors := map[string]string{}
 		for k, v := range f.Colors {
-			colours[k] = v
+			colors[k] = v
 		}
-		colours["laje"] = "not-a-colour"
+		colors["laje"] = "not-a-color"
 		broken := *p
-		broken.Flavors = []Flavor{{ID: f.ID, Label: f.Label, Appearance: f.Appearance, Colors: colours}}
+		broken.Flavors = []Flavor{{ID: f.ID, Label: f.Label, Appearance: f.Appearance, Colors: colors}}
 		if err := broken.Validate(); err == nil {
 			t.Error("Validate accepted an invalid hex")
 		}

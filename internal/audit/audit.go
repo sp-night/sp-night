@@ -7,7 +7,7 @@
 //
 //	contrast     WCAG 2.1 text/surface ratios — a gate
 //	separation   accents against each other, in Oklab — a warning
-//	cvd          the palette under colour vision deficiency — a diagnostic
+//	cvd          the palette under color vision deficiency — a diagnostic
 //
 // Only the first stops a build. The reasoning for that is in Separation and
 // CVD below; it is not an oversight.
@@ -31,7 +31,7 @@ import (
 //   - laje, vao, concreto — where you read code for hours (default background,
 //     popup/float, cursorline). All text needs AA 4.5:1.
 //   - vidro — selection, visual mode, the current row of a menu. It used to be
-//     held to 3:1 as a transient state, but an editor keeps syntax colours in a
+//     held to 3:1 as a transient state, but an editor keeps syntax colors in a
 //     selection and people do read it, so it is AA like the rest.
 //   - the diff surfaces — a changed line, and the changed words inside it. Whole
 //     reviews are read on these: AA.
@@ -54,7 +54,7 @@ const (
 var readingSurfaces = []string{surfaceDeep, surfaceMain, surfacePanel}
 
 // markedSurfaces say something about the text on them: it is selected, or it
-// changed. The text keeps its colours, so it has to stay readable.
+// changed. The text keeps its colors, so it has to stay readable.
 var markedSurfaces = []string{
 	surfaceRaised,
 	"gramado", "faixa", "tijolo",
@@ -65,7 +65,7 @@ var markedSurfaces = []string{
 var Surfaces = slices.Concat(readingSurfaces, markedSurfaces)
 
 // borderSurfaces are the surfaces a border is really drawn against. Measuring
-// fiacao against vidro — the selection colour — would not mean anything.
+// fiacao against vidro — the selection color — would not mean anything.
 var borderSurfaces = []string{surfaceDeep, surfaceMain}
 
 // Rule is one line of the contrast policy, as data.
@@ -79,8 +79,8 @@ var borderSurfaces = []string{surfaceDeep, surfaceMain}
 // agree, so it cannot drift from the code beside it either.
 type Rule struct {
 	// Subject is a surface for a "surface" rule — the floor everything read on
-	// it must clear — and a colour for a "foreground" rule, which overrides the
-	// surface for that one colour.
+	// it must clear — and a color for a "foreground" rule, which overrides the
+	// surface for that one color.
 	Subject string `json:"subject"`
 	Kind    string `json:"kind"`
 
@@ -119,7 +119,7 @@ func Policy() []Rule {
 }
 
 // RuleFor returns the rule that claims a measured pair: a foreground rule for
-// that colour on that surface if there is one, otherwise the surface's rule.
+// that color on that surface if there is one, otherwise the surface's rule.
 func RuleFor(fg, bg string) (Rule, bool) {
 	rules := Policy()
 	for _, r := range rules {
@@ -127,7 +127,7 @@ func RuleFor(fg, bg string) (Rule, bool) {
 			return r, true
 		}
 	}
-	// A colour with any foreground rule is never governed by the surface, or the
+	// A color with any foreground rule is never governed by the surface, or the
 	// override would not be an override.
 	for _, r := range rules {
 		if r.Kind == KindForeground && r.Subject == fg {
@@ -177,7 +177,7 @@ type Pair struct {
 	Lightness float64
 }
 
-// CVDSummary is how the palette behaves for one colour vision deficiency.
+// CVDSummary is how the palette behaves for one color vision deficiency.
 type CVDSummary struct {
 	Kind  string
 	Tight int
@@ -267,13 +267,13 @@ func Flavor(pal *theme.Palette, f theme.Flavor) Report {
 //
 // ΔE alone is not a usable threshold. In an eight-accent palette covering the
 // hue circle, neighbouring hues land naturally at ΔE 0.07–0.09; demanding more
-// of every pair would be demanding a palette with fewer colours. Measured
+// of every pair would be demanding a palette with fewer colors. Measured
 // across the flavours, the genuinely confusable pairs are not the ones with
 // the smallest ΔE — they are the ones with the smallest ΔL.
 //
 // So: a perceptually neighbouring pair (ΔE < NearHue) has to separate by
 // lightness (ΔL >= MinLightness). That is what keeps the two distinguishable
-// in greyscale — and, for the same reason, for someone with a colour vision
+// in greyscale — and, for the same reason, for someone with a color vision
 // deficiency.
 const (
 	NearHue      = 0.10
@@ -299,10 +299,10 @@ func Separation(pal *theme.Palette, f theme.Flavor) []Pair {
 	return out
 }
 
-// CVD summarises how the accents hold up under colour vision deficiency.
+// CVD summarises how the accents hold up under color vision deficiency.
 //
 // This is a diagnostic, not a gate, and for a concrete reason: separating
-// eight accents under colour blindness, keeping the palette's character, and
+// eight accents under color blindness, keeping the palette's character, and
 // clearing AA on a dark background is an overdetermined system — no popular
 // theme solves all three. The number exists so the choice is deliberate, not
 // so it blocks the build.
@@ -334,7 +334,7 @@ func CVD(pal *theme.Palette, f theme.Flavor) []CVDSummary {
 // number of fatal pairs: zero means the palette may ship.
 func All(pal *theme.Palette, w io.Writer, verbose bool) int {
 	fmt.Fprintln(w, strings.Repeat("─", 66))
-	fmt.Fprintln(w, "WCAG 2.1 contrast · accent separation in Oklab · colour vision")
+	fmt.Fprintln(w, "WCAG 2.1 contrast · accent separation in Oklab · color vision")
 
 	var reps []Report
 	for _, f := range pal.Flavors {

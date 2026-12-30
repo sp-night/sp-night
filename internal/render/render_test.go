@@ -282,7 +282,7 @@ func TestFuncs(t *testing.T) {
 	}
 }
 
-// contrast and tojson are the two helpers whose output is not a colour.
+// contrast and tojson are the two helpers whose output is not a color.
 func TestContrastAndTojsonHelpers(t *testing.T) {
 	pal, roles := mustContract(t)
 	tpl := mustParse(t, "---\nspn:\n  version: \"^1.0\"\n  filename: \"o\"\n---\n{{ contrast .R.ui.fg .R.ui.bg }}\n{{ tojson .R.diagnostic }}\n")

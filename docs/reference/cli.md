@@ -57,7 +57,7 @@ spn readme [slug]
 ### spn preview
 
 Draw the synthetic preview for each flavour. The previews are SVGs drawn from the
-palette, so they cannot show a colour the user will not get.
+palette, so they cannot show a color the user will not get.
 
 ```sh
 spn preview [slug]
@@ -105,7 +105,7 @@ spn pin <version> [templates...]
 
 ### spn lint
 
-Check that mappings ask for roles, never raw colours. It walks the template's
+Check that mappings ask for roles, never raw colors. It walks the template's
 parse tree, so a counter-example inside a comment is not a finding.
 
 ```sh
@@ -114,12 +114,12 @@ spn lint [templates...]
 
 ### spn check
 
-Audit contrast, accent separation and colour vision for every flavour. Fails when
+Audit contrast, accent separation and color vision for every flavour. Fails when
 a pair falls below its floor.
 
 | flag | does |
 |---|---|
-| `-v` | also list the passing pairs and the colour vision summary |
+| `-v` | also list the passing pairs and the color vision summary |
 | `--json` | print what the audit measures and the policy it measures against, as data |
 | `--palette <dir>` | read the contract from this directory |
 
@@ -150,7 +150,7 @@ Print the palette and the resolved role layer.
 
 | flag | does |
 |---|---|
-| `--roles` | print the resolved role layer instead of the colours |
+| `--roles` | print the resolved role layer instead of the colors |
 | `--json` | print the contract as JSON instead of a table |
 | `--palette <dir>` | read the contract from this directory |
 

@@ -1,11 +1,11 @@
 # SP Night
 
-**The sodium lamp turns the whole city this colour.** SP Night is a dark colour
+**The sodium lamp turns the whole city this color.** SP Night is a dark color
 scheme with São Paulo as its reference — the sodium street lamp, exposed
 concrete, the free span of the MASP, the drizzle before the rain.
 
 This repository is the **contract** and the **tool**. The contract is a palette
-and a role layer that says which colour means what. The tool, `spn`, turns a
+and a role layer that says which color means what. The tool, `spn`, turns a
 port's mapping into finished theme files, measures the palette against contrast
 floors, and refuses to build when it falls short.
 
@@ -13,7 +13,7 @@ floors, and refuses to build when it falls short.
 
 - [Getting started](getting-started.md): pick a flavour, install a port, or
   build `spn` yourself.
-- [The spec](SPEC.md): the palette, the roles, and the rule for which colour goes
+- [The spec](SPEC.md): the palette, the roles, and the rule for which color goes
   where. Read it before touching a mapping.
 - [Adding a port](port-creation.md): from a catalogue entry to a published
   repository, step by step.

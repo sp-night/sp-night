@@ -11,7 +11,7 @@ import (
 	"github.com/sp-night/sp-night/internal/color"
 )
 
-// Auditing generated KDE colour schemes.
+// Auditing generated KDE color schemes.
 //
 // KDE draws text by crossing ANY Foreground* with ANY Background* of the same
 // section — which is how a generic kcolorscheme mapping produced 1.11:1 text

@@ -1,6 +1,6 @@
 // Package registry is the catalogue of SP Night ports.
 //
-// It answers the questions that are not about colour: what the app is called,
+// It answers the questions that are not about color: what the app is called,
 // where its theme file goes, what line switches it on, which key of its config
 // means which role. Every one of those facts used to be written by hand in
 // three places — the template header, the port's README, and the website's port
@@ -94,7 +94,7 @@ type Preview struct {
 	// because the chrome around it belongs to whichever terminal it runs in.
 	Frame string `yaml:"frame"`
 
-	// Body is the fake session: a list of lines, each a list of coloured runs.
+	// Body is the fake session: a list of lines, each a list of colored runs.
 	// An empty line is a vertical gap rather than a blank row — except in the
 	// editor frame, where the gutter numbers it like any other line.
 	Body [][]Span `yaml:"body"`
@@ -131,7 +131,7 @@ func (p Preview) Kind() string {
 
 // MaxBodyLines is how many body lines fit a frame above its bar or its swatch
 // strip. The canvas is fixed, so a session that runs past this would print
-// over the colour strip — which the alacritty preview once did.
+// over the color strip — which the alacritty preview once did.
 func MaxBodyLines(frame string) int {
 	if frame == FramePane {
 		return 13
@@ -146,15 +146,15 @@ type Bar struct {
 	Right []Span `yaml:"right"`
 }
 
-// Span is one coloured run of text.
+// Span is one colored run of text.
 type Span struct {
 	Text string `yaml:"t"`
 	Role string `yaml:"r"` // "group.role" from the role layer
-	Key  string `yaml:"c"` // or a raw palette key, for a strip that shows colours
+	Key  string `yaml:"c"` // or a raw palette key, for a strip that shows colors
 	Bold bool   `yaml:"b"`
 }
 
-// Swatches is the colour strip along the bottom.
+// Swatches is the color strip along the bottom.
 type Swatches struct {
 	Label string   `yaml:"label"`
 	Roles []string `yaml:"roles"` // "group.role" each
@@ -284,7 +284,7 @@ func (p Preview) validate(where string) error {
 		return fmt.Errorf("%s: preview.body is required", where)
 	}
 	if n := MaxBodyLines(kind); len(p.Body) > n {
-		return fmt.Errorf("%s: preview.body has %d lines; the %s frame fits %d above the colour strip", where, len(p.Body), kind, n)
+		return fmt.Errorf("%s: preview.body has %d lines; the %s frame fits %d above the color strip", where, len(p.Body), kind, n)
 	}
 	if err := validateSpans(where, "preview.body", p.Body); err != nil {
 		return err
@@ -321,7 +321,7 @@ func (p Preview) validate(where string) error {
 	return nil
 }
 
-// validateSpans checks that every run has exactly one source of colour. Both
+// validateSpans checks that every run has exactly one source of color. Both
 // set is ambiguous; neither is invisible.
 func validateSpans(where, what string, lines [][]Span) error {
 	for i, line := range lines {

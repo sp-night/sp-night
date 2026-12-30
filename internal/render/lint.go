@@ -8,7 +8,7 @@ import (
 
 // Linting the one rule the whole project rests on.
 //
-// A template must never reference a palette colour directly:
+// A template must never reference a palette color directly:
 //
 //	✗  palette = 4={{ .C.marginal }}
 //	✓  palette = 4={{ .R.ansi.blue }}
@@ -43,7 +43,7 @@ func (f Finding) String() string {
 }
 
 const rawPaletteMessage = "references the raw palette (.C) instead of a role (.R). " +
-	"Ask for a role, not a colour — or set raw_palette: true if this template " +
+	"Ask for a role, not a color — or set raw_palette: true if this template " +
 	"publishes the palette as variables for the user's own stylesheet."
 
 // Lint checks a parsed template against the roles-only rule.

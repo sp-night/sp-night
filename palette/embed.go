@@ -1,6 +1,6 @@
 // Package palette holds the SP Night contract as data, embedded into the
 // binary. A port never vendors these files: it declares a mapping, and the
-// tool brings the colours with it.
+// tool brings the colors with it.
 //
 // The three files are the whole contract. sp_night.json is the only place in
 // the project where a hex is written down; roles.json names a palette key for
@@ -10,7 +10,7 @@ package palette
 
 import _ "embed"
 
-// SpNight is palette/sp_night.json — 29 colours per flavour, and nothing else
+// SpNight is palette/sp_night.json — 29 colors per flavour, and nothing else
 // in the project is allowed to spell a hex.
 //
 //go:embed sp_night.json
