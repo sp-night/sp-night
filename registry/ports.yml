@@ -919,6 +919,116 @@ ports:
           - {t: "tus  ", r: ui.fg}
           - {t: "(Show the working tree status)", r: ui.fg_dim}
 
+  - slug: starship
+    name: Starship
+    group: shell
+    blurb: A palette for the prompt you already have — named roles to write in your styles, and the sixteen colours the defaults use.
+    homepage: https://github.com/starship/starship
+    repo: https://github.com/sp-night/starship
+    install: ~/.config/starship.toml
+    activate: palette = "sp_night_{flavor}"
+    note: >-
+      It changes colours only. Modules, symbols and the format of your prompt stay
+      as they are.
+    template: starship.toml.tmpl
+    mapping_closer: that the last command failed
+    key_label: palette name
+
+    install_guide: |-
+      Starship has no way to include a file, so the palette goes inside your
+      `starship.toml`. Append the flavour you want (or all three):
+
+      ```sh
+      curl -L https://raw.githubusercontent.com/sp-night/starship/main/themes/sp_night_noite.toml \
+        >> ~/.config/starship.toml
+      ```
+
+      Then name it at the top of the file, before the first `[section]`:
+
+      ```toml
+      palette = "sp_night_noite"
+      ```
+
+      That is enough for a prompt written with colour names such as `cyan` or
+      `bold purple`: the palette redefines them. To follow the roles instead, use
+      their names in your styles:
+
+      ```toml
+      [character]
+      success_symbol = "[❯](accent_alt)"
+      error_symbol = "[❯](error)"
+
+      [directory]
+      style = "bold accent"
+
+      [git_branch]
+      style = "fg_dim"
+
+      [git_status]
+      style = "modified"
+      ```
+
+      > [!NOTE]
+      > Below a `[section]`, `palette = …` belongs to that section and Starship
+      > ignores it. It has to come first.
+
+    mapping:
+      - key: "`accent`"
+        role: "`ui.accent`"
+        meaning: where you are, in *sódio*, the signature of the theme
+      - key: "`accent_alt`"
+        role: "`ui.accent_alt`"
+        meaning: the arrow waiting for a command
+      - key: "`fg` / `fg_dim` / `fg_muted`"
+        role: "`ui.fg` / `ui.fg_dim` / `ui.fg_muted`"
+        meaning: three steps of text, for whatever is not the point
+      - key: "`error` / `warn` / `info` / `ok`"
+        role: "`diagnostic.*`"
+        meaning: how the last command went
+      - key: "`added` / `modified` / `removed` / `conflict`"
+        role: "`git.*`"
+        meaning: the only three colours a diff gets
+      - key: "`panel` / `selection` / `on_accent`"
+        role: "`ui.*`"
+        meaning: backgrounds, and the text that goes on a bright one
+      - key: "`red` … `bright-white`"
+        role: "`ansi.*`"
+        meaning: the same sixteen colours as the terminal ports
+
+    preview:
+      title: starship — sp_night_{flavor}
+      frame: pane
+      swatches:
+        label: palette names
+        roles:
+          - ui.accent
+          - ui.accent_alt
+          - ui.fg_dim
+          - ui.fg_muted
+          - diagnostic.ok
+          - diagnostic.warn
+          - diagnostic.error
+          - diagnostic.info
+      body:
+        - - {t: "~/sp-night ", r: ui.accent, b: true}
+          - {t: "main ", r: ui.fg_dim}
+          - {t: "!2 ?1 ", r: git.modified}
+          - {t: "❯ ", r: ui.accent_alt}
+          - {t: "go test ./...", r: ui.fg}
+        - - {t: "ok   internal/audit", r: ui.fg}
+        - - {t: "FAIL internal/render", r: ui.fg}
+        - []
+        - - {t: "~/sp-night ", r: ui.accent, b: true}
+          - {t: "main ", r: ui.fg_dim}
+          - {t: "!2 ?1 ", r: git.modified}
+          - {t: "❯ ", r: diagnostic.error}
+          - {t: "git commit -a", r: ui.fg}
+        - []
+        - - {t: "~/sp-night ", r: ui.accent, b: true}
+          - {t: "main ", r: ui.fg_dim}
+          - {t: "❯ ", r: ui.accent_alt}
+          - {t: "▏", r: ui.cursor}
+
   - slug: eza
     name: Eza
     group: shell
