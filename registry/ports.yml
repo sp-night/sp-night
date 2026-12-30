@@ -1029,6 +1029,112 @@ ports:
           - {t: "❯ ", r: ui.accent_alt}
           - {t: "▏", r: ui.cursor}
 
+  - slug: atuin
+    name: Atuin
+    group: shell
+    blurb: The history search — the commands with their syntax, how long each took, which ones failed, and the inspector.
+    homepage: https://github.com/atuinsh/atuin
+    repo: https://github.com/sp-night/atuin
+    install: ~/.config/atuin/themes/sp_night_{flavor}.toml
+    activate: name = "sp_night_{flavor}"
+    note: >-
+      Some versions keep their configuration in `~/.atuin` instead. `atuin info`
+      prints the path yours uses.
+    template: atuin.toml.tmpl
+    mapping_closer: which command failed
+    key_label: atuin meaning
+
+    install_guide: |-
+      atuin reads themes from a `themes` folder beside its `config.toml`. Run
+      `atuin info` to see where that is; this guide uses `~/.config/atuin`.
+
+      Grab the flavour you want (or all three):
+
+      ```sh
+      mkdir -p ~/.config/atuin/themes
+      curl -Lo ~/.config/atuin/themes/sp_night_noite.toml \
+        https://raw.githubusercontent.com/sp-night/atuin/main/themes/sp_night_noite.toml
+      ```
+
+      Then name it in `config.toml`:
+
+      ```toml
+      [theme]
+      name = "sp_night_noite"
+      ```
+
+      > [!NOTE]
+      > An older atuin does not know the `Syntax…` names and refuses the whole
+      > theme. Upgrade it, or delete those lines.
+
+    mapping:
+      - key: "`Base`"
+        role: "`ui.fg`"
+        meaning: the arguments, and all plain text
+      - key: "`Important` / `Title`"
+        role: "`ui.accent`"
+        meaning: the selected tab and the titles, in *sódio*
+      - key: "`AlertInfo`"
+        role: "`diagnostic.ok`"
+        meaning: how long a command took, when it worked
+      - key: "`AlertError`"
+        role: "`ui.accent`"
+        meaning: the same when it failed, and also the whole selected line, which is why it is not red
+      - key: "`AlertWarn`"
+        role: "`ui.match`"
+        meaning: atuin also paints the letters your search matched with this one
+      - key: "`Guidance` / `Annotation` / `Muted`"
+        role: "`ui.fg_dim` / `ui.fg_muted`"
+        meaning: how long ago, the help and the counters stay behind the command
+      - key: "`SyntaxCommand` / `SyntaxFlag`"
+        role: "`syntax.function` / `syntax.attribute`"
+        meaning: the same command line the fish port draws
+      - key: "`SyntaxString` / `SyntaxOperator`"
+        role: "`syntax.string` / `syntax.operator`"
+        meaning: quotes in *ibira*, pipes and redirections in *sereno*
+
+    preview:
+      title: atuin — sp_night_{flavor}
+      frame: pane
+      swatches:
+        label: the roles behind the meanings
+        roles:
+          - ui.fg
+          - ui.accent
+          - ui.match
+          - ui.fg_dim
+          - ui.fg_muted
+          - diagnostic.ok
+          - syntax.function
+          - syntax.attribute
+          - syntax.string
+      body:
+        - - {t: "    2s ", r: diagnostic.ok}
+          - {t: "  3d ago ", r: ui.fg_dim}
+          - {t: "go ", r: syntax.function}
+          - {t: "build ./cmd/spn", r: ui.fg}
+        - - {t: "  14ms ", r: ui.accent}
+          - {t: "  2h ago ", r: ui.fg_dim}
+          - {t: "git ", r: syntax.function}
+          - {t: "push ", r: ui.fg}
+          - {t: "--force-with-lease", r: syntax.attribute}
+        - - {t: "  38ms ", r: diagnostic.ok}
+          - {t: " 12m ago ", r: ui.fg_dim}
+          - {t: "git ", r: syntax.function}
+          - {t: "commit ", r: ui.fg}
+          - {t: "-m ", r: syntax.attribute}
+          - {t: "\"feat: drizzle\"", r: syntax.string}
+        - - {t: "   1s ", r: diagnostic.ok}
+          - {t: "  4m ago ", r: ui.fg_dim}
+          - {t: "git", r: ui.match, b: true}
+          - {t: " log | head -3", r: ui.accent, b: true}
+        - []
+        - - {t: " Search ", r: ui.accent, b: true}
+          - {t: " Inspect ", r: ui.fg}
+        - - {t: "[ GLOBAL ] ", r: ui.fg}
+          - {t: "git", r: ui.fg}
+          - {t: "▏", r: ui.cursor}
+
   - slug: eza
     name: Eza
     group: shell
