@@ -8,19 +8,19 @@
 # enable:  theme = sp_night_jaragua
 
 palette = 0=#050806
-palette = 1=#ea5d5d
+palette = 1=#ea7774
 palette = 2=#79d488
 palette = 3=#f5c66b
-palette = 4=#6e92de
-palette = 5=#b094e2
+palette = 4=#789dea
+palette = 5=#b99eea
 palette = 6=#60bfb8
-palette = 7=#868b87
-palette = 8=#707471
-palette = 9=#ff716f
+palette = 7=#9ca19d
+palette = 8=#838784
+palette = 9=#ff8a86
 palette = 10=#8ce99b
 palette = 11=#ffdc9c
-palette = 12=#80a5f2
-palette = 13=#c3a7f6
+palette = 12=#8ab0fe
+palette = 13=#ccb0fe
 palette = 14=#73d2cb
 palette = 15=#e7eee9
 

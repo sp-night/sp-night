@@ -3,6 +3,7 @@ package audit
 import (
 	"io"
 	"maps"
+	"slices"
 	"strings"
 	"testing"
 
@@ -27,14 +28,14 @@ func TestShippedPaletteClearsEveryGate(t *testing.T) {
 	}
 }
 
-// 74 is the number the website's /spec page publishes. It is 4 surfaces ×
+// 182 is the number the website's /spec page publishes. It is 10 surfaces ×
 // (fg + fg_vivo + 8 accents + 6 brights + fg_dim + fg_muted) + fiacao on 2
 // surfaces.
-func TestSeventyFourPairsPerFlavour(t *testing.T) {
+func TestEveryPairIsMeasuredPerFlavour(t *testing.T) {
 	pal := mustLoad(t)
 	for _, f := range pal.Flavors {
-		if got := len(Flavor(pal, f).Checks); got != 74 {
-			t.Errorf("flavor %q measured %d pairs, want 74", f.ID, got)
+		if got := len(Flavor(pal, f).Checks); got != 182 {
+			t.Errorf("flavor %q measured %d pairs, want 182", f.ID, got)
 		}
 	}
 }
@@ -71,32 +72,51 @@ func TestGateFailsOnAnUnreadableComment(t *testing.T) {
 	}
 }
 
-// fg_muted and fiacao are ornament and border. They are reported, never fatal —
-// otherwise the palette would have to give up line numbers and indent guides.
-func TestOrnamentAndBorderAreWarningsNotGates(t *testing.T) {
+// A border is not text. It is reported, never fatal — and it is the only thing
+// here that is.
+func TestOnlyTheBorderIsAWarning(t *testing.T) {
 	pal := mustLoad(t)
 	for _, f := range pal.Flavors {
 		for _, c := range Flavor(pal, f).Checks {
-			if (c.FG == "fg_muted" || c.FG == "fiacao") && c.Fatal {
-				t.Errorf("flavor %q: %s on %s is fatal; it should be a warning", f.ID, c.FG, c.BG)
+			if c.Fatal != (c.FG != "fiacao") {
+				t.Errorf("flavor %q: %s on %s has fatal=%v", f.ID, c.FG, c.BG, c.Fatal)
 			}
 		}
 	}
 }
 
-// vidro is selection: a transient state where you look at shape, not text. It
-// is held to 3:1 rather than AA, but it is still a gate.
-func TestSelectionIsHeldToLargeTextLevel(t *testing.T) {
+// Selections and diffs used to be held to 3:1, or not measured at all, and that
+// is where an editor became hard to read. Text that keeps its colours on a
+// surface is held to AA on that surface, comments included.
+func TestSelectionsAndDiffsAreHeldToAA(t *testing.T) {
 	pal := mustLoad(t)
-	for _, c := range Flavor(pal, pal.Flavors[0]).Checks {
-		if c.BG != "vidro" || c.FG == "fg_muted" {
-			continue
+	for _, bg := range markedSurfaces {
+		measured := 0
+		for _, c := range Flavor(pal, pal.Flavors[0]).Checks {
+			if c.BG != bg || c.FG == "fg_muted" {
+				continue
+			}
+			measured++
+			if c.Want != LevelAA {
+				t.Errorf("%s on %s demanded %.1f, want %.1f", c.FG, bg, c.Want, LevelAA)
+			}
 		}
-		if c.Want != LevelLargeAA {
-			t.Errorf("%s on vidro demanded %.1f, want %.1f", c.FG, c.Want, LevelLargeAA)
+		if measured == 0 {
+			t.Errorf("nothing is measured on %s", bg)
 		}
-		if !c.Fatal {
-			t.Errorf("%s on vidro should still be a gate", c.FG)
+	}
+}
+
+// Every role an editor paints behind code has to be a surface the audit reads,
+// or the next diff background could be added without anyone measuring it.
+func TestEveryDiffRoleIsAMeasuredSurface(t *testing.T) {
+	_, roles, err := theme.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for role, key := range roles["git"] {
+		if (strings.HasSuffix(role, "_bg") || strings.HasSuffix(role, "_word")) && !slices.Contains(Surfaces, key) {
+			t.Errorf("git.%s paints %s, which the audit does not measure", role, key)
 		}
 	}
 }
@@ -195,7 +215,7 @@ func TestReportNamesFlavourAndCounts(t *testing.T) {
 			t.Errorf("report does not mention flavour %q", f.ID)
 		}
 	}
-	if !strings.Contains(out, "74 pairs") {
+	if !strings.Contains(out, "182 pairs") {
 		t.Error("report does not state the pair count")
 	}
 }

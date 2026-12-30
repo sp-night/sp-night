@@ -3,7 +3,7 @@
 //
 // Three layers, one direction:
 //
-//	palette   23 named colours per flavour — the only place a hex is written
+//	palette   29 named colours per flavour — the only place a hex is written
 //	roles     every role names a palette key, never a colour
 //	ports     a template asks for a role, never a colour
 //

@@ -12,9 +12,9 @@ colourful: true
 
 filekinds:
   normal: {foreground: "#d3d7eb"}
-  directory: {foreground: "#6e92de", is_bold: true}
+  directory: {foreground: "#7a9eea", is_bold: true}
   symlink: {foreground: "#5dbec4"}
-  pipe: {foreground: "#b094e2"}
+  pipe: {foreground: "#baa0ea"}
   block_device: {foreground: "#f5c66b"}
   char_device: {foreground: "#f5c66b"}
   socket: {foreground: "#38b59e"}
@@ -24,91 +24,91 @@ filekinds:
 
 perms:
   user_read: {foreground: "#f2984a"}
-  user_write: {foreground: "#ea5d5d"}
+  user_write: {foreground: "#ea7a76"}
   user_execute_file: {foreground: "#89d093"}
   user_execute_other: {foreground: "#89d093"}
   group_read: {foreground: "#f2984a"}
-  group_write: {foreground: "#ea5d5d"}
+  group_write: {foreground: "#ea7a76"}
   group_execute: {foreground: "#89d093"}
   other_read: {foreground: "#f2984a"}
-  other_write: {foreground: "#ea5d5d"}
+  other_write: {foreground: "#ea7a76"}
   other_execute: {foreground: "#89d093"}
   special_user_file: {foreground: "#f5c66b"}
   special_other: {foreground: "#f5c66b"}
-  attribute: {foreground: "#707380"}
+  attribute: {foreground: "#878a97"}
 
 size:
-  major: {foreground: "#b094e2"}
-  minor: {foreground: "#b094e2"}
+  major: {foreground: "#baa0ea"}
+  minor: {foreground: "#baa0ea"}
   number_byte: {foreground: "#f2984a"}
   number_kilo: {foreground: "#f2984a"}
   number_mega: {foreground: "#f2984a"}
   number_giga: {foreground: "#f2984a"}
   number_huge: {foreground: "#f2984a"}
-  unit_byte: {foreground: "#868999"}
-  unit_kilo: {foreground: "#868999"}
-  unit_mega: {foreground: "#868999"}
-  unit_giga: {foreground: "#868999"}
-  unit_huge: {foreground: "#868999"}
+  unit_byte: {foreground: "#9fa2b3"}
+  unit_kilo: {foreground: "#9fa2b3"}
+  unit_mega: {foreground: "#9fa2b3"}
+  unit_giga: {foreground: "#9fa2b3"}
+  unit_huge: {foreground: "#9fa2b3"}
 
 users:
-  user_you: {foreground: "#868999"}
-  user_root: {foreground: "#ea5d5d"}
-  user_other: {foreground: "#707380"}
-  group_yours: {foreground: "#868999"}
-  group_other: {foreground: "#707380"}
-  group_root: {foreground: "#ea5d5d"}
+  user_you: {foreground: "#9fa2b3"}
+  user_root: {foreground: "#ea7a76"}
+  user_other: {foreground: "#878a97"}
+  group_yours: {foreground: "#9fa2b3"}
+  group_other: {foreground: "#878a97"}
+  group_root: {foreground: "#ea7a76"}
 
 links:
   normal: {foreground: "#5dbec4"}
-  multi_link_file: {foreground: "#ea5d5d"}
+  multi_link_file: {foreground: "#ea7a76"}
 
 git:
   new: {foreground: "#89d093"}
   modified: {foreground: "#f5c66b"}
-  deleted: {foreground: "#ea5d5d"}
+  deleted: {foreground: "#ea7a76"}
   renamed: {foreground: "#f5c66b"}
   typechange: {foreground: "#f5c66b"}
-  ignored: {foreground: "#707380"}
-  conflicted: {foreground: "#ea5d5d"}
+  ignored: {foreground: "#878a97"}
+  conflicted: {foreground: "#ea7a76"}
 
 git_repo:
-  branch_main: {foreground: "#868999"}
-  branch_other: {foreground: "#6e92de"}
+  branch_main: {foreground: "#9fa2b3"}
+  branch_other: {foreground: "#7a9eea"}
   git_clean: {foreground: "#89d093"}
   git_dirty: {foreground: "#f5c66b"}
 
 security_context:
-  colon: {foreground: "#707380"}
-  user: {foreground: "#868999"}
-  role: {foreground: "#b094e2"}
-  typ: {foreground: "#707380"}
-  range: {foreground: "#b094e2"}
+  colon: {foreground: "#878a97"}
+  user: {foreground: "#9fa2b3"}
+  role: {foreground: "#baa0ea"}
+  typ: {foreground: "#878a97"}
+  range: {foreground: "#baa0ea"}
 
 file_type:
   image: {foreground: "#f5c66b"}
-  video: {foreground: "#ea5d5d"}
+  video: {foreground: "#ea7a76"}
   music: {foreground: "#89d093"}
   lossless: {foreground: "#5dbec4"}
-  crypto: {foreground: "#707380"}
+  crypto: {foreground: "#878a97"}
   document: {foreground: "#d3d7eb"}
   compressed: {foreground: "#f2984a"}
-  temp: {foreground: "#707380"}
-  compiled: {foreground: "#b094e2"}
-  source: {foreground: "#6e92de"}
+  temp: {foreground: "#878a97"}
+  compiled: {foreground: "#baa0ea"}
+  source: {foreground: "#7a9eea"}
 
-punctuation: {foreground: "#707380"}
-date: {foreground: "#707380"}
-inode: {foreground: "#707380"}
-blocks: {foreground: "#b094e2"}
-header: {foreground: "#868999", is_bold: true}
+punctuation: {foreground: "#878a97"}
+date: {foreground: "#878a97"}
+inode: {foreground: "#878a97"}
+blocks: {foreground: "#baa0ea"}
+header: {foreground: "#9fa2b3", is_bold: true}
 octal: {foreground: "#f2984a"}
 flags: {foreground: "#f2984a"}
 
 symlink_path: {foreground: "#5dbec4"}
-control_char: {foreground: "#ea5d5d"}
-broken_symlink: {foreground: "#ea5d5d", is_bold: true}
-broken_path_overlay: {foreground: "#707380"}
+control_char: {foreground: "#ea7a76"}
+broken_symlink: {foreground: "#ea7a76", is_bold: true}
+broken_path_overlay: {foreground: "#878a97"}
 
 # Per-language accents — the same the editor port gives these files.
 extensions:
@@ -125,15 +125,15 @@ extensions:
   go:
     filename: {foreground: "#5dbec4"}
   lua:
-    filename: {foreground: "#6e92de"}
+    filename: {foreground: "#7a9eea"}
   rs:
-    filename: {foreground: "#ea5d5d"}
+    filename: {foreground: "#ea7a76"}
   py:
-    filename: {foreground: "#6e92de"}
+    filename: {foreground: "#7a9eea"}
   ts:
-    filename: {foreground: "#6e92de"}
+    filename: {foreground: "#7a9eea"}
   tsx:
-    filename: {foreground: "#6e92de"}
+    filename: {foreground: "#7a9eea"}
   js:
     filename: {foreground: "#f5c66b"}
   sh:
@@ -141,9 +141,9 @@ extensions:
   fish:
     filename: {foreground: "#89d093"}
   lock:
-    filename: {foreground: "#707380"}
+    filename: {foreground: "#878a97"}
   log:
-    filename: {foreground: "#707380"}
+    filename: {foreground: "#878a97"}
   gz:
     filename: {foreground: "#f2984a"}
   zip:

@@ -24,18 +24,18 @@ filekinds:
 
 perms:
   user_read: {foreground: "#f3a562"}
-  user_write: {foreground: "#e87b7b"}
+  user_write: {foreground: "#ea7f7f"}
   user_execute_file: {foreground: "#98d4a3"}
   user_execute_other: {foreground: "#98d4a3"}
   group_read: {foreground: "#f3a562"}
-  group_write: {foreground: "#e87b7b"}
+  group_write: {foreground: "#ea7f7f"}
   group_execute: {foreground: "#98d4a3"}
   other_read: {foreground: "#f3a562"}
-  other_write: {foreground: "#e87b7b"}
+  other_write: {foreground: "#ea7f7f"}
   other_execute: {foreground: "#98d4a3"}
   special_user_file: {foreground: "#ebce8a"}
   special_other: {foreground: "#ebce8a"}
-  attribute: {foreground: "#808792"}
+  attribute: {foreground: "#838a95"}
 
 size:
   major: {foreground: "#bca1e5"}
@@ -53,24 +53,24 @@ size:
 
 users:
   user_you: {foreground: "#9ca4af"}
-  user_root: {foreground: "#e87b7b"}
-  user_other: {foreground: "#808792"}
+  user_root: {foreground: "#ea7f7f"}
+  user_other: {foreground: "#838a95"}
   group_yours: {foreground: "#9ca4af"}
-  group_other: {foreground: "#808792"}
-  group_root: {foreground: "#e87b7b"}
+  group_other: {foreground: "#838a95"}
+  group_root: {foreground: "#ea7f7f"}
 
 links:
   normal: {foreground: "#73c2c8"}
-  multi_link_file: {foreground: "#e87b7b"}
+  multi_link_file: {foreground: "#ea7f7f"}
 
 git:
   new: {foreground: "#98d4a3"}
   modified: {foreground: "#ebce8a"}
-  deleted: {foreground: "#e87b7b"}
+  deleted: {foreground: "#ea7f7f"}
   renamed: {foreground: "#ebce8a"}
   typechange: {foreground: "#ebce8a"}
-  ignored: {foreground: "#808792"}
-  conflicted: {foreground: "#e87b7b"}
+  ignored: {foreground: "#838a95"}
+  conflicted: {foreground: "#ea7f7f"}
 
 git_repo:
   branch_main: {foreground: "#9ca4af"}
@@ -79,36 +79,36 @@ git_repo:
   git_dirty: {foreground: "#ebce8a"}
 
 security_context:
-  colon: {foreground: "#808792"}
+  colon: {foreground: "#838a95"}
   user: {foreground: "#9ca4af"}
   role: {foreground: "#bca1e5"}
-  typ: {foreground: "#808792"}
+  typ: {foreground: "#838a95"}
   range: {foreground: "#bca1e5"}
 
 file_type:
   image: {foreground: "#ebce8a"}
-  video: {foreground: "#e87b7b"}
+  video: {foreground: "#ea7f7f"}
   music: {foreground: "#98d4a3"}
   lossless: {foreground: "#73c2c8"}
-  crypto: {foreground: "#808792"}
+  crypto: {foreground: "#838a95"}
   document: {foreground: "#d0d6df"}
   compressed: {foreground: "#f3a562"}
-  temp: {foreground: "#808792"}
+  temp: {foreground: "#838a95"}
   compiled: {foreground: "#bca1e5"}
   source: {foreground: "#829fdf"}
 
-punctuation: {foreground: "#808792"}
-date: {foreground: "#808792"}
-inode: {foreground: "#808792"}
+punctuation: {foreground: "#838a95"}
+date: {foreground: "#838a95"}
+inode: {foreground: "#838a95"}
 blocks: {foreground: "#bca1e5"}
 header: {foreground: "#9ca4af", is_bold: true}
 octal: {foreground: "#f3a562"}
 flags: {foreground: "#f3a562"}
 
 symlink_path: {foreground: "#73c2c8"}
-control_char: {foreground: "#e87b7b"}
-broken_symlink: {foreground: "#e87b7b", is_bold: true}
-broken_path_overlay: {foreground: "#808792"}
+control_char: {foreground: "#ea7f7f"}
+broken_symlink: {foreground: "#ea7f7f", is_bold: true}
+broken_path_overlay: {foreground: "#838a95"}
 
 # Per-language accents — the same the editor port gives these files.
 extensions:
@@ -127,7 +127,7 @@ extensions:
   lua:
     filename: {foreground: "#829fdf"}
   rs:
-    filename: {foreground: "#e87b7b"}
+    filename: {foreground: "#ea7f7f"}
   py:
     filename: {foreground: "#829fdf"}
   ts:
@@ -141,9 +141,9 @@ extensions:
   fish:
     filename: {foreground: "#98d4a3"}
   lock:
-    filename: {foreground: "#808792"}
+    filename: {foreground: "#838a95"}
   log:
-    filename: {foreground: "#808792"}
+    filename: {foreground: "#838a95"}
   gz:
     filename: {foreground: "#f3a562"}
   zip:

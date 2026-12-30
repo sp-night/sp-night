@@ -112,10 +112,10 @@ func TestFlavorLookup(t *testing.T) {
 	}
 }
 
-func TestEveryFlavorDeclaresTheSame23Colours(t *testing.T) {
+func TestEveryFlavorDeclaresTheSame29Colours(t *testing.T) {
 	p, _ := mustLoad(t)
-	if len(p.Order) != 23 {
-		t.Fatalf("palette declares %d colours, want 23", len(p.Order))
+	if len(p.Order) != 29 {
+		t.Fatalf("palette declares %d colours, want 29", len(p.Order))
 	}
 	for _, f := range p.Flavors {
 		if len(f.Colors) != len(p.Order) {

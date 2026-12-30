@@ -29,10 +29,14 @@ import (
 // average:
 //
 //   - laje, vao, concreto — where you read code for hours (default background,
-//     popup/float, cursorline). Accents, fg and fg_vivo need AA 4.5:1.
-//   - vidro — selection and visual mode. A transient state, and in it you are
-//     looking at shape, not reading. 3:1 is enough, but it is required.
-//   - fg_muted (line numbers, indent guides) is ornament: 3:1, warning only.
+//     popup/float, cursorline). All text needs AA 4.5:1.
+//   - vidro — selection, visual mode, the current row of a menu. It used to be
+//     held to 3:1 as a transient state, but an editor keeps syntax colours in a
+//     selection and people do read it, so it is AA like the rest.
+//   - the diff surfaces — a changed line, and the changed words inside it. Whole
+//     reviews are read on these: AA.
+//   - fg_muted (line numbers, inlay hints, ghost text) is quiet, not decoration:
+//     AA where code is read, 3:1 on a selection or a diff.
 //   - fiacao is a border, not text: 1.5:1, warning only, and only against the
 //     surfaces a border is actually drawn on.
 const (
@@ -46,16 +50,19 @@ const (
 	surfaceRaised = "vidro"
 )
 
-// textLevel is the floor for text on each surface.
-var textLevel = map[string]float64{
-	surfaceDeep:   LevelAA,
-	surfaceMain:   LevelAA,
-	surfacePanel:  LevelAA,
-	surfaceRaised: LevelLargeAA,
+// readingSurfaces are where code is read for hours, deepest first.
+var readingSurfaces = []string{surfaceDeep, surfaceMain, surfacePanel}
+
+// markedSurfaces say something about the text on them: it is selected, or it
+// changed. The text keeps its colours, so it has to stay readable.
+var markedSurfaces = []string{
+	surfaceRaised,
+	"gramado", "faixa", "tijolo",
+	"gramado_forte", "faixa_forte", "tijolo_forte",
 }
 
-// Surfaces are measured as backgrounds, deepest first.
-var Surfaces = []string{surfaceDeep, surfaceMain, surfacePanel, surfaceRaised}
+// Surfaces are measured as backgrounds, in that order.
+var Surfaces = slices.Concat(readingSurfaces, markedSurfaces)
 
 // borderSurfaces are the surfaces a border is really drawn against. Measuring
 // fiacao against vidro — the selection colour — would not mean anything.
@@ -93,27 +100,22 @@ const (
 // Policy returns the contrast policy in the order it is worth reading: the
 // backgrounds from deepest to raised, then the foregrounds that override them.
 //
-// fg_dim is why this cannot be four lines. Comments have to be comfortable on
-// the default background and only distinguishable on the rest, so it is AA on
-// laje and 3:1 elsewhere — a nuance the website used to carry as a sentence
-// under a table that contradicted it.
+// Comments have no line of their own. They used to be allowed 3:1 off laje, and
+// that is how a comment on the cursorline or inside a diff became hard to read
+// with the audit reporting nothing.
 func Policy() []Rule {
-	return []Rule{
-		{Subject: surfaceDeep, Kind: KindSurface, Floor: LevelAA, Gate: true},
-		{Subject: surfaceMain, Kind: KindSurface, Floor: LevelAA, Gate: true},
-		{Subject: surfacePanel, Kind: KindSurface, Floor: LevelAA, Gate: true},
-		{Subject: surfaceRaised, Kind: KindSurface, Floor: LevelLargeAA, Gate: true},
-
-		{Subject: "fg_dim", Kind: KindForeground, Surfaces: []string{surfaceMain},
-			Floor: LevelAA, Gate: true},
-		{Subject: "fg_dim", Kind: KindForeground,
-			Surfaces: []string{surfaceDeep, surfacePanel, surfaceRaised},
-			Floor:    LevelLargeAA, Gate: true},
-		{Subject: "fg_muted", Kind: KindForeground, Surfaces: Surfaces,
-			Floor: LevelLargeAA, Gate: false},
-		{Subject: "fiacao", Kind: KindForeground, Surfaces: borderSurfaces,
-			Floor: LevelNonText, Gate: false},
+	var rules []Rule
+	for _, s := range Surfaces {
+		rules = append(rules, Rule{Subject: s, Kind: KindSurface, Floor: LevelAA, Gate: true})
 	}
+	return append(rules,
+		Rule{Subject: "fg_muted", Kind: KindForeground, Surfaces: readingSurfaces,
+			Floor: LevelAA, Gate: true},
+		Rule{Subject: "fg_muted", Kind: KindForeground, Surfaces: markedSurfaces,
+			Floor: LevelLargeAA, Gate: true},
+		Rule{Subject: "fiacao", Kind: KindForeground, Surfaces: borderSurfaces,
+			Floor: LevelNonText, Gate: false},
+	)
 }
 
 // RuleFor returns the rule that claims a measured pair: a foreground rule for
@@ -223,7 +225,7 @@ func Flavor(pal *theme.Palette, f theme.Flavor) Report {
 	accents, brights := pal.AccentKeys(), pal.BrightKeys()
 
 	for _, bg := range Surfaces {
-		want := textLevel[bg]
+		const want = LevelAA
 
 		// fg_vivo is the bright end of the text ramp — bold default text in a
 		// terminal, ansi.bright_white. It is read, not ornament, so it is held
@@ -237,15 +239,13 @@ func Flavor(pal *theme.Palette, f theme.Flavor) Report {
 			add(b, bg, want, true)
 		}
 
-		// Comments have to be comfortable on the default background and at
-		// least distinguishable on the rest.
-		if bg == surfaceMain {
-			add("fg_dim", bg, LevelAA, true)
-		} else {
-			add("fg_dim", bg, LevelLargeAA, true)
-		}
+		add("fg_dim", bg, want, true)
 
-		add("fg_muted", bg, LevelLargeAA, false)
+		if slices.Contains(readingSurfaces, bg) {
+			add("fg_muted", bg, LevelAA, true)
+		} else {
+			add("fg_muted", bg, LevelLargeAA, true)
+		}
 	}
 
 	for _, bg := range borderSurfaces {

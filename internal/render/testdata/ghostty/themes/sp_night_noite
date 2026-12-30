@@ -8,19 +8,19 @@
 # enable:  theme = sp_night_noite
 
 palette = 0=#0f101a
-palette = 1=#ea5d5d
+palette = 1=#ea7a76
 palette = 2=#89d093
 palette = 3=#f5c66b
-palette = 4=#6e92de
-palette = 5=#b094e2
+palette = 4=#7a9eea
+palette = 5=#baa0ea
 palette = 6=#5dbec4
-palette = 7=#868999
-palette = 8=#707380
-palette = 9=#ff716f
+palette = 7=#9fa2b3
+palette = 8=#878a97
+palette = 9=#ff8d88
 palette = 10=#9ce4a6
 palette = 11=#ffdc9c
-palette = 12=#80a5f2
-palette = 13=#c3a7f6
+palette = 12=#8cb1fe
+palette = 13=#cdb3ff
 palette = 14=#71d1d7
 palette = 15=#e7ebff
 

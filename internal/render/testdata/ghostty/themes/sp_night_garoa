@@ -8,15 +8,15 @@
 # enable:  theme = sp_night_garoa
 
 palette = 0=#0d0f10
-palette = 1=#e87b7b
+palette = 1=#ea7f7f
 palette = 2=#98d4a3
 palette = 3=#ebce8a
 palette = 4=#829fdf
 palette = 5=#bca1e5
 palette = 6=#73c2c8
 palette = 7=#9ca4af
-palette = 8=#808792
-palette = 9=#fd8e8d
+palette = 8=#838a95
+palette = 9=#ff9291
 palette = 10=#abe8b6
 palette = 11=#ffe29d
 palette = 12=#94b2f3
