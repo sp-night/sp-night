@@ -573,6 +573,114 @@ ports:
           - {t: "\"", r: syntax.string}
           - {t: ", fg, bg)", r: syntax.punctuation}
 
+  - slug: fzf
+    name: Fzf
+    group: shell
+    blurb: The finder itself — matches, the current line, the prompt and pointer, borders and the preview window.
+    homepage: https://github.com/junegunn/fzf
+    repo: https://github.com/sp-night/fzf
+    install: ~/.config/fzf/sp_night_{flavor}.conf
+    activate: export FZF_DEFAULT_OPTS_FILE="$HOME/.config/fzf/sp_night_{flavor}.conf"
+    note: >-
+      A `--color` in your own `FZF_DEFAULT_OPTS` is read after this file and wins,
+      key by key.
+    template: fzf.conf.tmpl
+    mapping_closer: how a match stands out from the line it is in
+    key_label: "`--color` name"
+
+    install_guide: |-
+      fzf reads default options from the file named by `FZF_DEFAULT_OPTS_FILE`, so
+      the colours stay out of your shell rc.
+
+      Grab the flavour you want (or all three):
+
+      ```sh
+      mkdir -p ~/.config/fzf
+      curl -Lo ~/.config/fzf/sp_night_noite.conf \
+        https://raw.githubusercontent.com/sp-night/fzf/main/themes/sp_night_noite.conf
+      ```
+
+      Then point fzf at it. In bash or zsh:
+
+      ```sh
+      export FZF_DEFAULT_OPTS_FILE="$HOME/.config/fzf/sp_night_noite.conf"
+      ```
+
+      In fish:
+
+      ```fish
+      set -gx FZF_DEFAULT_OPTS_FILE ~/.config/fzf/sp_night_noite.conf
+      ```
+
+      > [!NOTE]
+      > The variable names one file. If you already keep options in one, paste the
+      > `--color` lines into it instead. An older fzf that does not know a colour
+      > name refuses to start; upgrade it, or delete the line it complains about.
+
+    mapping:
+      - key: "`fg` / `bg` / `gutter`"
+        role: "`ui.fg` / `ui.bg`"
+        meaning: the list sits on *laje*, with no stripe down its side
+      - key: "`fg+` / `bg+`"
+        role: "`ui.fg_bright` / `ui.selection`"
+        meaning: the current line is *vidro*, glass reflecting the street
+      - key: "`hl` / `hl+`"
+        role: "`ui.match` / `ui.accent`"
+        meaning: matches in *táxi*, and in *sódio* on the line you are on
+      - key: "`prompt` / `pointer`"
+        role: "`ui.accent`"
+        meaning: where you are typing and where you are pointing
+      - key: "`marker` / `spinner`"
+        role: "`ui.accent_alt`"
+        meaning: picked rows, and work in progress
+      - key: "`info` / `header` / `label`"
+        role: "`ui.fg_dim`"
+        meaning: counters and titles, legible and out of the way
+      - key: "`border` / `separator` / `scrollbar`"
+        role: "`ui.border`"
+        meaning: "*fiação*, the overhead wiring"
+      - key: "`ghost` / `disabled`"
+        role: "`ui.fg_muted`"
+        meaning: text that is not an answer yet
+
+    preview:
+      title: fzf — sp_night_{flavor}
+      frame: pane
+      swatches:
+        label: the roles behind the names
+        roles:
+          - ui.bg
+          - ui.selection
+          - ui.border
+          - ui.fg_muted
+          - ui.fg_dim
+          - ui.fg
+          - ui.fg_bright
+          - ui.match
+          - ui.accent
+          - ui.accent_alt
+      body:
+        - - {t: "~/sp-night ", r: ui.accent}
+          - {t: "❯ ", r: ui.accent_alt}
+          - {t: "fzf --multi", r: ui.fg}
+        - []
+        - - {t: "    internal/", r: ui.fg}
+          - {t: "pal", r: ui.match}
+          - {t: "ette/embed.go", r: ui.fg}
+        - - {t: "  ┃ ", r: ui.accent_alt}
+          - {t: "docs/", r: ui.fg}
+          - {t: "pal", r: ui.match}
+          - {t: "ette.md", r: ui.fg}
+        - - {t: "▌ ", r: ui.accent}
+          - {t: "  ", r: ui.fg}
+          - {t: "pal", r: ui.accent, b: true}
+          - {t: "ette/sp_night.json", r: ui.fg_bright, b: true}
+        - - {t: "  3/214 (1) ", r: ui.fg_dim}
+          - {t: "──────────────────────────────────────────", r: ui.border}
+        - - {t: "> ", r: ui.accent}
+          - {t: "pal", r: ui.fg}
+          - {t: "▏", r: ui.cursor}
+
   - slug: eza
     name: Eza
     group: shell
