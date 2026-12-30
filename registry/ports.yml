@@ -1090,7 +1090,7 @@ ports:
 
       That builds a theme folder in `~/.config/omarchy/themes/`. Omarchy colours the
       whole desktop from its `colors.toml`, and the apps that have an SP Night port of
-      their own (foot, Ghostty, Alacritty, Kitty, Helix) get that port's file instead
+      their own (foot, Ghostty, Alacritty, Kitty, Helix, btop) get that port's file instead
       of a generated one. It also links `~/.config/eza/theme.yml` to the current
       theme, unless you already have one.
 
