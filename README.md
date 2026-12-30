@@ -26,7 +26,7 @@
 
 This repository is the **contract** and the **tool**.
 
-The contract is two files: 23 named colours per flavour, and a role layer that
+The contract is two files: 29 named colours per flavour, and a role layer that
 says which colour means what. The tool turns a port's mapping into finished
 files, measures the palette against contrast floors, and refuses to build when it
 falls short.
@@ -38,7 +38,7 @@ adding a port, or retuning the palette.
 ## Three layers, one direction
 
 ```
-palette/sp_night.json     23 colours × 3 flavours — the only place a hex is written
+palette/sp_night.json     29 colours × 3 flavours — the only place a hex is written
         ↓
 palette/roles.json        every role names a palette key, never a colour
         ↓
@@ -132,7 +132,7 @@ nothing in the port having changed. It also makes the Renovate rule inert: every
 a preview. The previews are synthetic SVGs drawn from the palette, so they cannot
 show a colour the user will not get.
 
-**Contrast is a gate, not a promise.** 74 pairs per flavour, measured every
+**Contrast is a gate, not a promise.** 182 pairs per flavour, measured every
 build. The floor depends on what the surface is: `laje`, `vao` and `concreto`
 demand AA 4.5:1 because that is where you read code for hours; `vidro` — the
 selection — demands 3:1, because there you are looking at shape. Ornament and

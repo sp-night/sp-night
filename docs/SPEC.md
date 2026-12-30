@@ -11,7 +11,7 @@ This copy is the one the tool enforces.
 ## The three layers
 
 ```
-palette/sp_night.json     23 colours per flavour. São Paulo names.
+palette/sp_night.json     29 colours per flavour. São Paulo names.
         ↓
 palette/roles.json        semantic roles → a palette key
         ↓
@@ -64,6 +64,21 @@ lets one mapping serve every flavour.
 | `concreto` | panels, cards, cursorline, statusline | exposed concrete |
 | `vidro` | selection, visual mode, active item | glass reflecting the street |
 | `fiacao` | borders, dividers, indent guides | overhead wiring |
+
+### Diff surfaces
+
+| key | function | reference |
+|---|---|---|
+| `gramado`, `gramado_forte` | an added line, and the added words in it | the lawn at Ibirapuera |
+| `faixa`, `faixa_forte` | a modified line, and the modified words in it | a worn crosswalk |
+| `tijolo`, `tijolo_forte` | a removed line, and the removed words in it | exposed brick |
+
+An editor paints these **behind** code that keeps its syntax colours, so every
+text colour has to be readable on them. That is why they are declared here and
+not mixed in a template: a mix is a surface nobody measures. A target that can
+only colour the text of a diff uses `git.added` and its siblings instead.
+
+`faixa_forte` is also `ui.match_bg`, the surface under a search hit.
 
 ### Text
 
@@ -194,13 +209,16 @@ build** when one falls short. The floor depends on what the surface is:
 | surface | floor | why |
 |---|---|---|
 | `laje`, `vao`, `concreto` | 4.5:1 (AA) | where you read code for hours |
-| `vidro` | 3.0:1 | selection: a transient state, you look at shape |
-| `fg_muted` on any | 3.0:1, warning | ornament, not reading text |
+| `vidro` | 4.5:1 (AA) | a selection keeps its syntax colours, and gets read |
+| the six diff surfaces | 4.5:1 (AA) | whole reviews are read on them |
+| `fg_muted` on `laje`, `vao`, `concreto` | 4.5:1 (AA) | line numbers, inlay hints, ghost text: quiet, still text |
+| `fg_muted` on `vidro` and the diffs | 3.0:1 | already secondary, on a surface that is already marked |
 | `fiacao` on `laje`/`vao` | 1.5:1, warning | a border, not text |
 
-74 pairs per flavour. A gate that fails stops the build; a warning is reported.
+182 pairs per flavour. A gate that fails stops the build; a warning is reported.
 
-`fg_dim` is the delicate case: comments need full AA on `laje`. An unreadable
+`fg_dim` is the delicate case: comments need full AA on **every** surface, the
+cursorline, a selection and a diff included. An unreadable
 comment is the number-one issue of every popular dark theme, and always because
 nobody measured.
 

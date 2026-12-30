@@ -1,5 +1,5 @@
 # A especificação do SP Night
-<!-- source: 5267621eaed4 -->
+<!-- source: 525153ca4f5b -->
 
 Este documento existe para responder a uma pergunta: **quando eu levo o tema para uma nova plataforma, qual cor vai onde?** Sem uma resposta escrita, cada port vira uma interpretação diferente do tema, e foi assim que os ports do Dracula foram se afastando uns dos outros.
 
@@ -10,7 +10,7 @@ As mesmas regras estão publicadas em [sp-night.github.io/spec](https://sp-night
 ## As três camadas
 
 ```
-palette/sp_night.json     23 colours per flavour. São Paulo names.
+palette/sp_night.json     29 colours per flavour. São Paulo names.
         ↓
 palette/roles.json        semantic roles → a palette key
         ↓
@@ -51,6 +51,20 @@ Esses nomes descrevem **função** e profundidade, não um hex específico. É i
 | `concreto` | painéis, cards, cursorline, statusline | concreto aparente |
 | `vidro` | seleção, modo visual, item ativo | vidro refletindo a rua |
 | `fiacao` | bordas, divisórias, guias de indentação | a fiação aérea |
+
+<a id="diff-surfaces"></a>
+
+### Superfícies de diff
+
+| chave | função | referência |
+|---|---|---|
+| `gramado`, `gramado_forte` | a linha adicionada, e as palavras adicionadas nela | o gramado do Ibirapuera |
+| `faixa`, `faixa_forte` | a linha modificada, e as palavras modificadas nela | a faixa de pedestre gasta |
+| `tijolo`, `tijolo_forte` | a linha removida, e as palavras removidas nela | tijolo aparente |
+
+Um editor pinta essas cores **atrás** de código que mantém as cores de sintaxe, então toda cor de texto precisa ser legível sobre elas. É por isso que são declaradas aqui, e não misturadas num template: uma mistura é uma superfície que ninguém mede. Um alvo que só consegue colorir o texto de um diff usa `git.added` e as equivalentes.
+
+`faixa_forte` também é o `ui.match_bg`, a superfície sob o resultado de uma busca.
 
 <a id="text"></a>
 
@@ -148,13 +162,15 @@ O `spn check` mede cada par texto/superfície de cada variação e **falha o bui
 | superfície | piso | por quê |
 |---|---|---|
 | `laje`, `vao`, `concreto` | 4.5:1 (AA) | onde você lê código por horas |
-| `vidro` | 3.0:1 | seleção: um estado passageiro, você olha a forma |
-| `fg_muted` sobre qualquer uma | 3.0:1, aviso | ornamento, não texto de leitura |
+| `vidro` | 4.5:1 (AA) | uma seleção mantém as cores de sintaxe, e é lida |
+| as seis superfícies de diff | 4.5:1 (AA) | revisões inteiras são lidas sobre elas |
+| `fg_muted` sobre `laje`, `vao`, `concreto` | 4.5:1 (AA) | números de linha, inlay hints, sugestões: discretos, mas ainda texto |
+| `fg_muted` sobre `vidro` e os diffs | 3.0:1 | já é secundário, numa superfície que já está marcada |
 | `fiacao` sobre `laje`/`vao` | 1.5:1, aviso | uma borda, não texto |
 
-74 pares por variação. Uma verificação que falha interrompe o build; um aviso é reportado.
+182 pares por variação. Uma verificação que falha interrompe o build; um aviso é reportado.
 
-`fg_dim` é o caso delicado: comentários precisam de AA completo sobre `laje`. Comentário ilegível é o problema número um de todo tema escuro popular, e sempre porque ninguém mediu.
+`fg_dim` é o caso delicado: comentários precisam de AA completo sobre **todas** as superfícies, inclusive a linha do cursor, uma seleção e um diff. Comentário ilegível é o problema número um de todo tema escuro popular, e sempre porque ninguém mediu.
 
 <a id="separation-between-accents"></a>
 
