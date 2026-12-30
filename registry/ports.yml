@@ -450,6 +450,129 @@ ports:
           - {t: "contrast   ", r: ui.fg}
           - {t: "70 pairs per flavour, AA on every surface", r: ui.fg_dim}
 
+  - slug: bat
+    name: Bat
+    group: shell
+    blurb: Syntax highlighting for bat, and for delta, which reads the same theme — with a diff that uses three colours and no more.
+    homepage: https://github.com/sharkdp/bat
+    repo: https://github.com/sp-night/bat
+    install: ~/.config/bat/themes/sp_night_{flavor}.tmTheme
+    activate: export BAT_THEME="sp_night_{flavor}"
+    note: >-
+      bat compiles its themes into a cache, so run `bat cache --build` after
+      installing or updating one.
+    template: bat.tmTheme.tmpl
+    mapping_closer: what a keyword looks like
+    key_label: "`.tmTheme` scope"
+
+    install_guide: |-
+      bat reads themes from the `themes` folder of its config directory, and only
+      after they have been compiled into its cache.
+
+      Grab the flavour you want (or all three), then build the cache:
+
+      ```sh
+      mkdir -p "$(bat --config-dir)/themes"
+      curl -Lo "$(bat --config-dir)/themes/sp_night_noite.tmTheme" \
+        https://raw.githubusercontent.com/sp-night/bat/main/themes/sp_night_noite.tmTheme
+      bat cache --build
+      ```
+
+      Then name it in your shell rc:
+
+      ```sh
+      export BAT_THEME="sp_night_noite"
+      ```
+
+      delta shares bat's cache, so the same theme works there, in `~/.gitconfig`:
+
+      ```ini
+      [delta]
+          syntax-theme = sp_night_noite
+      ```
+
+      > [!NOTE]
+      > On Debian and Ubuntu the command may be called `batcat`.
+
+    mapping:
+      - key: "`keyword` / `storage`"
+        role: "`syntax.keyword`"
+        meaning: the expressway, in *marginal*
+      - key: "`entity.name.function` / `keyword.operator`"
+        role: "`syntax.function` / `syntax.operator`"
+        meaning: what the code does is *sereno*, the cold signage of dawn
+      - key: "`entity.name.type` / `entity.name.namespace`"
+        role: "`syntax.type` / `syntax.namespace`"
+        meaning: what the code is, in *temporal*
+      - key: "`constant.numeric` / `constant.language`"
+        role: "`syntax.number` / `syntax.constant`"
+        meaning: literal values burn in *sódio*
+      - key: "`string` / `constant.character.escape`"
+        role: "`syntax.string` / `syntax.escape`"
+        meaning: strings are *ibira*, and the escapes inside them stand out
+      - key: "`comment` / `punctuation`"
+        role: "`syntax.comment` / `syntax.punctuation`"
+        meaning: legible, and one step behind the code
+      - key: "`markup.inserted` / `markup.changed` / `markup.deleted`"
+        role: "`git.added` / `git.modified` / `git.removed`"
+        meaning: the only three colours a diff gets
+      - key: "`gutterForeground` / `lineHighlight`"
+        role: "`ui.fg_muted` / `ui.selection`"
+        meaning: line numbers recede, and `--highlight-line` is *vidro*
+
+    preview:
+      title: bat — sp_night_{flavor}
+      frame: pane
+      swatches:
+        label: syntax roles
+        roles:
+          - syntax.keyword
+          - syntax.function
+          - syntax.type
+          - syntax.parameter
+          - syntax.constant
+          - syntax.builtin
+          - syntax.string
+          - syntax.tag
+          - syntax.comment
+      body:
+        - - {t: "~/sp-night ", r: ui.accent}
+          - {t: "❯ ", r: ui.accent_alt}
+          - {t: "bat palette.go", r: ui.fg}
+        - []
+        - - {t: "  1  ", r: ui.fg_muted}
+          - {t: "// Ratio is the contrast of two colours.", r: syntax.comment}
+        - - {t: "  2  ", r: ui.fg_muted}
+          - {t: "func ", r: syntax.keyword}
+          - {t: "Ratio", r: syntax.function}
+          - {t: "(", r: syntax.punctuation}
+          - {t: "fg", r: syntax.parameter}
+          - {t: ", ", r: syntax.punctuation}
+          - {t: "bg ", r: syntax.parameter}
+          - {t: "Colour", r: syntax.type}
+          - {t: ") ", r: syntax.punctuation}
+          - {t: "float64 ", r: syntax.builtin}
+          - {t: "{", r: syntax.punctuation}
+        - - {t: "  3  ", r: ui.fg_muted}
+          - {t: "    if ", r: syntax.conditional}
+          - {t: "fg ", r: syntax.variable}
+          - {t: "== ", r: syntax.operator}
+          - {t: "bg ", r: syntax.variable}
+          - {t: "{", r: syntax.punctuation}
+        - - {t: "  4  ", r: ui.fg_muted}
+          - {t: "        return ", r: syntax.keyword}
+          - {t: "1.0", r: syntax.number}
+        - - {t: "  5  ", r: ui.fg_muted}
+          - {t: "    }", r: syntax.punctuation}
+        - - {t: "  6  ", r: ui.fg_muted}
+          - {t: "    log.", r: syntax.variable}
+          - {t: "Printf", r: syntax.function}
+          - {t: "(", r: syntax.punctuation}
+          - {t: "\"%s on %s", r: syntax.string}
+          - {t: "\\n", r: syntax.escape}
+          - {t: "\"", r: syntax.string}
+          - {t: ", fg, bg)", r: syntax.punctuation}
+
   - slug: eza
     name: Eza
     group: shell
