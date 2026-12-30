@@ -1318,6 +1318,133 @@ ports:
           - {t: " -> ", r: ui.fg_muted}
           - {t: "sp_night_{flavor}.yml", r: syntax.function}
 
+  - slug: btop
+    name: Btop
+    group: shell
+    blurb: Boxes, meters and every graph — load climbs from green to red, traffic never looks like an error.
+    homepage: https://github.com/aristocratos/btop
+    repo: https://github.com/sp-night/btop
+    install: ~/.config/btop/themes/sp_night_{flavor}.theme
+    activate: color_theme = "sp_night_{flavor}"
+    note: >-
+      The background is painted. Set `theme_background = false` in `btop.conf` to
+      let the terminal show through.
+    template: btop.theme.tmpl
+    mapping_closer: which graphs are allowed to turn red
+
+    install_guide: |-
+      btop reads themes from `~/.config/btop/themes/`.
+
+      Grab the flavour you want (or all three):
+
+      ```sh
+      mkdir -p ~/.config/btop/themes
+      curl -Lo ~/.config/btop/themes/sp_night_noite.theme \
+        https://raw.githubusercontent.com/sp-night/btop/main/themes/sp_night_noite.theme
+      ```
+
+      Then pick it from the menu (`Esc` → Options → Color theme), or set it in
+      `~/.config/btop/btop.conf` while btop is closed, since it rewrites that file on
+      exit:
+
+      ```ini
+      color_theme = "sp_night_noite"
+      truecolor = true
+      ```
+
+    mapping:
+      - key: "`main_bg` / `main_fg`"
+        role: "`ui.bg` / `ui.fg`"
+        meaning: "*laje* under the main text"
+      - key: "`cpu_box` / `mem_box` / `net_box` / `proc_box` / `div_line`"
+        role: "`ui.border`"
+        meaning: every frame is *fiação*, so the colour left on screen is data
+      - key: "`title` / `hi_fg`"
+        role: "`ui.fg_bright` / `ui.accent`"
+        meaning: the key to press is in *sódio*, inside a bright label
+      - key: "`selected_bg` / `selected_fg`"
+        role: "`ui.selection` / `ui.fg_bright`"
+        meaning: "*vidro*, glass reflecting the street"
+      - key: "`inactive_fg` / `graph_text`"
+        role: "`ui.fg_muted` / `ui.fg_dim`"
+        meaning: idle processes and empty graphs recede, readouts stay legible
+      - key: "`cpu_*` / `temp_*` / `used_*` / `process_*`"
+        role: "`diagnostic.ok` → `warn` → `error`"
+        meaning: load is the traffic light, from *ibira* through *táxi* to *brasa*
+      - key: "`free_*`"
+        role: "`diagnostic.error` → `warn` → `ok`"
+        meaning: the same light reversed, because running out is the problem
+      - key: "`cached_*` / `available_*`"
+        role: "`ansi.cyan` / `ansi.blue`"
+        meaning: neither is good or bad at any level, so neither uses the light
+      - key: "`download_*` / `upload_*`"
+        role: "`ansi.blue` → `cyan` / `ansi.magenta`"
+        meaning: traffic is told apart by hue, and never by red
+      - key: "`proc_pause_bg` / `proc_follow_bg` / `followed_bg`"
+        role: "`diagnostic.warn` / `ui.accent_alt`"
+        meaning: a frozen list is a warning, a followed process is a focus
+
+    preview:
+      title: btop
+      frame: app
+      bar:
+        left:
+          - {t: " f", r: ui.accent}
+          - {t: "ilter  ", r: ui.fg_bright}
+          - {t: "t", r: ui.accent}
+          - {t: "erminate  ", r: ui.fg_bright}
+          - {t: "k", r: ui.accent}
+          - {t: "ill", r: ui.fg_bright}
+        right:
+          - {t: "3/214 ", r: ui.fg_dim}
+      swatches:
+        label: load / traffic
+        roles:
+          - diagnostic.ok
+          - diagnostic.warn
+          - diagnostic.error
+          - ansi.blue
+          - ansi.cyan
+          - ansi.bright_cyan
+          - ansi.magenta
+          - ansi.bright_magenta
+      body:
+        - - {t: " CPU  ", r: ui.fg_bright, b: true}
+          - {t: "■■■■■■■■■", r: diagnostic.ok}
+          - {t: "■■■■■■", r: diagnostic.warn}
+          - {t: "■■■", r: diagnostic.error}
+          - {t: "■■■■", r: ui.border}
+          - {t: "  81%  ", r: diagnostic.error}
+          - {t: "62°C", r: diagnostic.warn}
+        - - {t: " used ", r: ui.fg}
+          - {t: "■■■■■■■■■", r: diagnostic.ok}
+          - {t: "■■", r: diagnostic.warn}
+          - {t: "■■■■■■■■■■■", r: ui.border}
+          - {t: "  7.4 GiB", r: ui.fg}
+        - - {t: " cach ", r: ui.fg}
+          - {t: "■■■■■■■", r: ansi.cyan}
+          - {t: "■■■■■■■■■■■■■■■", r: ui.border}
+          - {t: "  5.1 GiB", r: ui.fg}
+        - - {t: " ▼ ", r: ansi.blue}
+          - {t: "download ", r: ui.fg}
+          - {t: "⣀⣤⣶⣿⣶⣤⣀", r: ansi.cyan}
+          - {t: "  4.2 MiB/s   ", r: ui.fg_dim}
+          - {t: "▲ ", r: ansi.magenta}
+          - {t: "upload ", r: ui.fg}
+          - {t: "⣀⣀⣤⣀", r: ansi.bright_magenta}
+          - {t: "  310 KiB/s", r: ui.fg_dim}
+        - - {t: " ─────────────────────────────────────────────────────", r: ui.border}
+        - - {t: " Pid    Program       MemB   Cpu%", r: ui.fg_bright}
+        - - {t: " 4182   ", r: ui.fg}
+          - {t: "go            ", r: ui.fg}
+          - {t: "612M   ", r: ui.fg}
+          - {t: "48.1", r: diagnostic.warn}
+        - - {t: " 1093   ", r: ui.fg}
+          - {t: "hyprland      ", r: ui.fg}
+          - {t: "180M   ", r: ui.fg}
+          - {t: " 3.2", r: diagnostic.ok}
+        - - {t: "  771   foot           42M    0.0", r: ui.fg_muted}
+
   - slug: helix
     name: Helix
     group: editor
