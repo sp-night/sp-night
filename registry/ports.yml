@@ -42,6 +42,7 @@ groups:
   multiplexer: Multiplexers
   editor: Editors
   shell: Shell & CLI
+  desktop: Desktops
 
 ports:
   - slug: ghostty
@@ -1061,3 +1062,121 @@ ports:
         - - {t: "✓ ", r: diagnostic.ok}
           - {t: "accents    ", r: ui.fg}
           - {t: "separation ΔE ≥ 0.10 or ΔL ≥ 0.04", r: ui.fg_dim}
+
+  - slug: omarchy
+    name: Omarchy
+    group: desktop
+    blurb: One colors.toml that Omarchy fans out to the whole desktop — Hyprland, the shell, terminals, btop, Neovim and VS Code.
+    homepage: https://omarchy.org/
+    repo: https://github.com/sp-night/omarchy
+    install: ~/.config/omarchy/themes/sp-night-{flavor}/colors.toml
+    activate: omarchy theme set sp-night-{flavor}
+    note: >-
+      An Omarchy theme is a directory, so each flavour is installed as the
+      `colors.toml` inside a folder of its own.
+    template: omarchy.toml.tmpl
+    mapping_closer: which colour the focused window wears
+    key_label: "`colors.toml` key"
+
+    install_guide: |-
+      An Omarchy theme is a directory in `~/.config/omarchy/themes/`, and its
+      `colors.toml` is the palette every app's colours are generated from. So the
+      flavour you pick is saved **as** `colors.toml`, in a folder named after it:
+
+      ```sh
+      mkdir -p ~/.config/omarchy/themes/sp-night-garoa
+      curl -Lo ~/.config/omarchy/themes/sp-night-garoa/colors.toml \
+        https://raw.githubusercontent.com/sp-night/omarchy/main/themes/sp_night_garoa.toml
+      ```
+
+      Garoa also has a wallpaper. Without one the theme still works, on whatever
+      background you add yourself:
+
+      ```sh
+      mkdir -p ~/.config/omarchy/themes/sp-night-garoa/backgrounds
+      curl -Lo ~/.config/omarchy/themes/sp-night-garoa/backgrounds/1-neblina.jpg \
+        https://raw.githubusercontent.com/sp-night/omarchy/main/backgrounds/garoa/1-neblina.jpg
+      ```
+
+      Then switch to it, from the theme menu or the terminal:
+
+      ```sh
+      omarchy theme set sp-night-garoa
+      ```
+
+      > [!NOTE]
+      > `omarchy theme install` expects a repository that holds a single theme.
+      > This one holds three flavours, so copy the files as above instead.
+
+      The wallpaper is a photograph under its own licence, not MIT: see
+      [the credits](https://github.com/sp-night/omarchy/blob/main/backgrounds/CREDITS.md).
+
+      `brown` is deliberately absent: the palette has no measured brown, and
+      Omarchy derives one from `orange` on its own.
+
+    mapping:
+      - key: "`accent`"
+        role: "`ui.accent`"
+        meaning: the focused window's border and the shell's highlights, in *sódio*
+      - key: "`hyprland_inactive_border`"
+        role: "`ui.border`"
+        meaning: every other window is held by *fiação*, the overhead wiring
+      - key: "`background` / `foreground`"
+        role: "`ui.bg` / `ui.fg`"
+        meaning: "*laje* under the main text"
+      - key: "`dark_background` / `darker_background`"
+        role: "`ui.bg_deep`"
+        meaning: both sink to the *vão*, the deepest surface the palette measures
+      - key: "`lighter_background`"
+        role: "`ui.panel`"
+        meaning: raised surfaces are exposed concrete
+      - key: "`selection`"
+        role: "`ui.selection`"
+        meaning: "*vidro*, glass reflecting the street"
+      - key: "`bright_foreground` / `light_foreground`"
+        role: "`ui.fg_bright` / `ui.fg`"
+        meaning: one measured step above the main text, not two
+      - key: "`dark_foreground` / `muted`"
+        role: "`ui.fg_dim` / `ui.fg_muted`"
+        meaning: secondary text, then placeholders, line numbers and hints
+      - key: "`red` … `magenta` / `bright_*`"
+        role: "`ansi.*`"
+        meaning: the same ANSI mapping as every terminal port
+      - key: "`orange`"
+        role: "`syntax.constant`"
+        meaning: numbers and constants in the generated editor themes, in *sódio*
+
+    preview:
+      title: omarchy — sp-night-{flavor}
+      swatches:
+        label: red–magenta / bright_red–bright_magenta
+        roles:
+          - ansi.red
+          - ansi.yellow
+          - ansi.green
+          - ansi.cyan
+          - ansi.blue
+          - ansi.magenta
+          - ansi.bright_red
+          - ansi.bright_yellow
+          - ansi.bright_green
+          - ansi.bright_cyan
+          - ansi.bright_blue
+          - ansi.bright_magenta
+      body:
+        - - {t: "~ ", r: ui.accent}
+          - {t: "❯ ", r: ui.accent_alt}
+          - {t: "omarchy theme set sp-night-{flavor}", r: ui.fg}
+        - []
+        - - {t: "~ ", r: ui.accent}
+          - {t: "❯ ", r: ui.accent_alt}
+          - {t: "grep -m3 = ~/.config/omarchy/themes/sp-night-{flavor}/colors.toml", r: ui.fg}
+        - - {t: "mode", r: syntax.attribute}
+          - {t: " = ", r: syntax.operator}
+          - {t: "\"dark\"", r: syntax.string}
+        - - {t: "accent", r: syntax.attribute}
+          - {t: "    = ", r: syntax.operator}
+          - {t: "\"{r:ui.accent}\"", r: syntax.string}
+        - - {t: "selection", r: syntax.attribute}
+          - {t: " = ", r: syntax.operator}
+          - {t: "\"{r:ui.selection}\"", r: syntax.string}
