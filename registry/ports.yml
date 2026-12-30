@@ -1124,6 +1124,123 @@ ports:
           - {t: "● ", r: diagnostic.error}
           - {t: "expected `;`, found `}`", r: ui.fg_dim}
 
+  - slug: tmux
+    name: Tmux
+    group: multiplexer
+    blurb: The status line, panes, copy mode and its search, menus and popups — colours only, your status layout stays yours.
+    homepage: https://github.com/tmux/tmux
+    repo: https://github.com/sp-night/tmux
+    install: ~/.config/tmux/sp_night_{flavor}.conf
+    activate: source-file ~/.config/tmux/sp_night_{flavor}.conf
+    note: >-
+      Colours written inside your own `status-left`, `status-right` or
+      `window-status-format` win over the theme.
+    template: tmux.conf.tmpl
+    mapping_closer: which pane is active
+    key_label: tmux option
+
+    install_guide: |-
+      The theme is a file of `set` lines for your `tmux.conf` to source. It sets
+      styles and nothing else: no plugin, no key binding, no change to what your
+      status line says.
+
+      Grab the flavour you want (or all three):
+
+      ```sh
+      mkdir -p ~/.config/tmux
+      curl -Lo ~/.config/tmux/sp_night_noite.conf \
+        https://raw.githubusercontent.com/sp-night/tmux/main/themes/sp_night_noite.conf
+      ```
+
+      Source it at the end of `~/.config/tmux/tmux.conf`, or `~/.tmux.conf`:
+
+      ```tmux
+      source-file ~/.config/tmux/sp_night_noite.conf
+      ```
+
+      And reload:
+
+      ```sh
+      tmux source-file ~/.config/tmux/tmux.conf
+      ```
+
+      > [!NOTE]
+      > The colours are 24-bit. If they look rounded off, tell tmux your terminal can
+      > show them: `set -as terminal-features ",*:RGB"`. Options your version of tmux
+      > does not have are skipped.
+
+    mapping:
+      - key: "`status-style`"
+        role: "`ui.fg_dim` / `ui.panel`"
+        meaning: the status line is a slab of exposed concrete
+      - key: "`status-left-style` / `window-status-current-style`"
+        role: "`ui.accent`"
+        meaning: the session and the current window, in *sódio*
+      - key: "`window-status-activity-style` / `-bell-style`"
+        role: "`diagnostic.info` / `diagnostic.warn`"
+        meaning: something moved, or something is asking for you
+      - key: "`pane-border-style` / `pane-active-border-style`"
+        role: "`ui.border` / `ui.border_active`"
+        meaning: "*fiação* everywhere, and the lamp over the active pane"
+      - key: "`mode-style`"
+        role: "`ui.fg_bright` / `ui.selection`"
+        meaning: copy mode selects in *vidro*
+      - key: "`copy-mode-match-style` / `-current-match-style`"
+        role: "`ui.match` / `ui.accent`"
+        meaning: every hit in *táxi*, the one under the cursor in *sódio*
+      - key: "`message-style` / `message-command-style`"
+        role: "`ui.fg_bright` / `ui.accent_alt`"
+        meaning: the prompt, and the prompt in command mode
+      - key: "`menu-*` / `popup-*`"
+        role: "`ui.float` / `ui.border`"
+        meaning: anything floating drops into the *vão*
+
+    preview:
+      title: tmux
+      frame: app
+      bar:
+        left:
+          - {t: " sp-night ", r: ui.accent, b: true}
+          - {t: " 1:edit ", r: ui.fg_dim}
+          - {t: " 2:test ", r: ui.accent, b: true}
+          - {t: " 3:logs ", r: diagnostic.info}
+        right:
+          - {t: "22:14 ", r: ui.fg_dim}
+      swatches:
+        label: the roles behind the styles
+        roles:
+          - ui.panel
+          - ui.float
+          - ui.selection
+          - ui.border
+          - ui.border_active
+          - ui.match
+          - diagnostic.info
+          - diagnostic.warn
+      body:
+        - - {t: " ~/sp-night ", r: ui.accent}
+          - {t: "❯ ", r: ui.accent_alt}
+          - {t: "go test ./...   ", r: ui.fg}
+          - {t: "│", r: ui.border_active}
+          - {t: " ~/sp-night ", r: ui.accent}
+          - {t: "❯ ", r: ui.accent_alt}
+          - {t: "spn check", r: ui.fg}
+        - - {t: " ok  ", r: diagnostic.ok}
+          - {t: "internal/audit           ", r: ui.fg}
+          - {t: "│", r: ui.border_active}
+          - {t: " noite    ", r: ui.fg}
+          - {t: "ok", r: diagnostic.ok}
+        - - {t: " ok  ", r: diagnostic.ok}
+          - {t: "internal/render          ", r: ui.fg}
+          - {t: "│", r: ui.border_active}
+          - {t: " garoa    ", r: ui.fg}
+          - {t: "ok", r: diagnostic.ok}
+        - - {t: " ok  ", r: diagnostic.ok}
+          - {t: "registry                 ", r: ui.fg}
+          - {t: "│", r: ui.border_active}
+          - {t: " jaragua  ", r: ui.fg}
+          - {t: "ok", r: diagnostic.ok}
+
   - slug: herdr
     name: Herdr
     group: multiplexer
