@@ -793,6 +793,132 @@ ports:
           - {t: "docs(readme): list every command", r: ui.fg}
         - - {t: " ╰─────────────────────────────────────────────────╯", r: ui.fg_muted}
 
+  - slug: fish
+    name: Fish
+    group: shell
+    blurb: The command line as you type it — commands, strings, options and errors — plus autosuggestions and the completion pager.
+    homepage: https://github.com/fish-shell/fish-shell
+    repo: https://github.com/sp-night/fish
+    install: ~/.config/fish/themes/sp_night_{flavor}.theme
+    activate: fish_config theme choose sp_night_{flavor}
+    note: >-
+      The colours of the prompt belong to the prompt. fish's own prompts follow
+      this theme; Starship has a port of its own.
+    template: fish.theme.tmpl
+    mapping_closer: whether a command exists before you run it
+    key_label: fish variable
+
+    install_guide: |-
+      Grab the flavour you want (or all three):
+
+      ```sh
+      mkdir -p ~/.config/fish/themes
+      curl -Lo ~/.config/fish/themes/sp_night_noite.theme \
+        https://raw.githubusercontent.com/sp-night/fish/main/themes/sp_night_noite.theme
+      ```
+
+      Then choose it in `~/.config/fish/config.fish`:
+
+      ```fish
+      if status is-interactive
+          fish_config theme choose sp_night_noite
+      end
+      ```
+
+      To look before you choose:
+
+      ```fish
+      fish_config theme show sp_night_noite
+      ```
+
+      > [!NOTE]
+      > If some colours do not change, an older `fish_config theme save` left them in
+      > universal variables. `set -eU fish_color_command` erases one, and the same
+      > goes for any other name in the table below.
+
+    mapping:
+      - key: "`fish_color_command` / `_function`"
+        role: "`syntax.function`"
+        meaning: a command that exists is *sereno*
+      - key: "`fish_color_error`"
+        role: "`diagnostic.error`"
+        meaning: a command that does not is *brasa*, before you press enter
+      - key: "`fish_color_builtin` / `_option`"
+        role: "`syntax.builtin` / `syntax.attribute`"
+        meaning: what the shell brings, and the flags you pass, in *táxi*
+      - key: "`fish_color_keyword`"
+        role: "`syntax.keyword`"
+        meaning: "`if`, `for` and `end` run along the expressway, in *marginal*"
+      - key: "`fish_color_quote` / `_escape`"
+        role: "`syntax.string` / `syntax.escape`"
+        meaning: strings are *ibira*, and the escapes inside them stand out
+      - key: "`fish_color_operator` / `_redirection`"
+        role: "`syntax.operator`"
+        meaning: where the output goes
+      - key: "`fish_color_autosuggestion`"
+        role: "`ui.fg_muted`"
+        meaning: readable, and plainly not typed yet
+      - key: "`fish_pager_color_prefix`"
+        role: "`ui.match`"
+        meaning: the letters you already typed, in the completion list
+      - key: "`fish_pager_color_selected_*`"
+        role: "`ui.fg_bright` / `ui.selection`"
+        meaning: the current completion sits on *vidro*
+
+    preview:
+      title: fish — sp_night_{flavor}
+      frame: pane
+      swatches:
+        label: the roles behind the variables
+        roles:
+          - syntax.function
+          - syntax.builtin
+          - syntax.keyword
+          - syntax.string
+          - syntax.escape
+          - diagnostic.error
+          - ui.match
+          - ui.fg_muted
+          - ui.selection
+      body:
+        - - {t: "~/sp-night ", r: ui.accent}
+          - {t: "❯ ", r: ui.accent_alt}
+          - {t: "for ", r: syntax.keyword}
+          - {t: "f ", r: ui.fg}
+          - {t: "in ", r: syntax.keyword}
+          - {t: "*.json", r: ui.fg}
+          - {t: "; ", r: syntax.punctuation}
+          - {t: "jq ", r: syntax.function}
+          - {t: "-r ", r: syntax.attribute}
+          - {t: "'.name'", r: syntax.string}
+          - {t: " $f", r: ui.fg}
+          - {t: "; ", r: syntax.punctuation}
+          - {t: "end", r: syntax.keyword}
+        - - {t: "~/sp-night ", r: ui.accent}
+          - {t: "❯ ", r: ui.accent_alt}
+          - {t: "echo ", r: syntax.builtin}
+          - {t: "\"garoa", r: syntax.string}
+          - {t: "\\n", r: syntax.escape}
+          - {t: "\"", r: syntax.string}
+          - {t: " > ", r: syntax.operator}
+          - {t: "notes.txt", r: syntax.operator}
+        - - {t: "~/sp-night ", r: ui.accent}
+          - {t: "❯ ", r: ui.accent_alt}
+          - {t: "gti ", r: diagnostic.error}
+          - {t: "status", r: ui.fg}
+        - []
+        - - {t: "~/sp-night ", r: ui.accent}
+          - {t: "❯ ", r: ui.accent_alt}
+          - {t: "git ", r: syntax.function}
+          - {t: "sta", r: ui.fg}
+          - {t: "tus --short", r: ui.fg_muted}
+        - - {t: "sta", r: ui.match}
+          - {t: "sh   ", r: ui.fg_bright}
+          - {t: "(Put your changes away)", r: ui.fg_dim}
+        - - {t: "sta", r: ui.match}
+          - {t: "tus  ", r: ui.fg}
+          - {t: "(Show the working tree status)", r: ui.fg_dim}
+
   - slug: eza
     name: Eza
     group: shell
