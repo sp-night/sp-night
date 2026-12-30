@@ -1,5 +1,5 @@
 # A especificação do SP Night
-<!-- source: 5267621eaed4 -->
+<!-- source: 525153ca4f5b -->
 
 Este documento existe para responder a uma pergunta: **quando eu levo o tema para uma nova plataforma, qual cor vai onde?** Sem uma resposta escrita, cada port vira uma interpretação diferente do tema, e foi assim que os ports do Dracula foram se afastando uns dos outros.
 
