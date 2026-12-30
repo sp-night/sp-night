@@ -22,8 +22,8 @@ inputs:
     required: false
   template:
     description: >-
-      Template to read the constraint from. Omit to use the only *.tmpl in the
-      working directory.
+      Template to read the constraint from. Omit to use every *.tmpl in the
+      working directory; they have to agree on the version.
     required: false
   working-directory:
     description: Directory to look for the template in.
