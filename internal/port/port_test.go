@@ -47,9 +47,9 @@ func TestPreviewIsWellFormedXML(t *testing.T) {
 	}
 }
 
-// Synthetic means drawn from the palette. Every colour in the file has to be one
+// Synthetic means drawn from the palette. Every color in the file has to be one
 // of this flavour's 23, or the preview is showing something the user will not get.
-func TestPreviewOnlyUsesThisFlavoursColours(t *testing.T) {
+func TestPreviewOnlyUsesThisFlavoursColors(t *testing.T) {
 	pal, roles, reg, _ := fixtures(t)
 	for _, p := range reg.Ports {
 		for _, fl := range pal.Flavors {
@@ -259,7 +259,7 @@ func TestScaffoldProducesAWorkingStub(t *testing.T) {
 	}
 
 	// The copies in the shipped ports carry terminal escape codes, pasted in from
-	// a coloured shell. Nothing the scaffold writes may contain one.
+	// a colored shell. Nothing the scaffold writes may contain one.
 	for path, content := range byPath {
 		if strings.ContainsRune(content, 0x1b) {
 			t.Errorf("%s contains an ANSI escape", path)
@@ -440,7 +440,7 @@ func TestUnknownFrameIsRejected(t *testing.T) {
 }
 
 // Every frame renders in every flavour with the same body, so a frame stays
-// covered even when no catalogue entry happens to use it, and the colour rule
+// covered even when no catalogue entry happens to use it, and the color rule
 // holds for the chrome each one adds.
 func TestEveryFrameRendersInEveryFlavour(t *testing.T) {
 	pal, roles, reg, _ := fixtures(t)
@@ -506,7 +506,7 @@ func TestEditorFrame(t *testing.T) {
 		want := fmt.Sprintf(`<text x="%d" y="%d" text-anchor="end" class="mono" fill="%s">%d</text>`,
 			gutterNumX, innerBodyTop+(i-1)*lineHeight, fill, i)
 		if !strings.Contains(s, want) {
-			t.Errorf("gutter line %d missing or miscoloured:\n%s", i, want)
+			t.Errorf("gutter line %d missing or miscolored:\n%s", i, want)
 		}
 	}
 	for _, stale := range []string{"│", "<circle", `y="26"`} {
@@ -582,7 +582,7 @@ func TestPaneFrame(t *testing.T) {
 }
 
 // Pure geometry: the budget each frame grants the body has to end above the
-// bar or the colour strip, so a constant cannot be changed into an overlap.
+// bar or the color strip, so a constant cannot be changed into an overlap.
 func TestBodyFitsTheFrame(t *testing.T) {
 	const descent = 4 // below the baseline of a 15px line
 	for _, tc := range []struct {

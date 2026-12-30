@@ -262,7 +262,7 @@ jobs:
       # the committed SVGs from each port's main instead would ship the site a
       # screenshot of the *previous* palette every time — the regenerate job
       # above only opens pull requests against those repositories, so their main
-      # still holds the old colours while this runs.
+      # still holds the old colors while this runs.
       #
       # The slug list is derived here rather than taken from `plan`, which
       # narrows to one port when `only` is passed. The site vendors the whole

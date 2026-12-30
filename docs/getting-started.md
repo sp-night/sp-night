@@ -60,7 +60,7 @@ for byte.
 ## Look at the palette
 
 ```sh
-spn palette            # every colour, per flavour
+spn palette            # every color, per flavour
 spn palette --roles    # what each role resolves to
 spn check -v           # the contrast audit, pair by pair
 ```

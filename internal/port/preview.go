@@ -17,10 +17,10 @@ import (
 	"github.com/sp-night/sp-night/registry"
 )
 
-// The mockup geometry. A window, not a screenshot of one: the colours come from
+// The mockup geometry. A window, not a screenshot of one: the colors come from
 // the palette, so the preview cannot show something the user will not get.
 //
-// Four frames share the canvas and the colour strip, and differ in the chrome
+// Four frames share the canvas and the color strip, and differ in the chrome
 // above and below the session. Every coordinate here is an integer so that
 // only the half-pixel rules and the swatch stride ever pass through f1: the
 // published previews are checked byte for byte, and a rounding change would
@@ -53,7 +53,7 @@ const (
 	tabMarker      = 2
 	cursorLineRise = 19
 
-	// editor and app: the bottom bar, above the colour strip
+	// editor and app: the bottom bar, above the color strip
 	barY     = 342
 	barTextY = 360
 
@@ -154,7 +154,7 @@ func (pt *painter) look(role, key string) (string, error) {
 	case key != "":
 		hex, ok := pt.flavor.Colors[key]
 		if !ok {
-			return "", fmt.Errorf("palette colour %q does not exist", key)
+			return "", fmt.Errorf("palette color %q does not exist", key)
 		}
 		return hex, nil
 	default:
@@ -252,7 +252,7 @@ func (pt *painter) drawTitlebar(title string) {
 }
 
 // drawBufferline is the editor frame's top: one open buffer, its tab lifted to
-// the background colour with an accent marker under it, the way an active tab
+// the background color with an accent marker under it, the way an active tab
 // joins the text below it.
 func (pt *painter) drawBufferline(title string) {
 	pt.drawTopStrip(stripHeight)
@@ -334,7 +334,7 @@ func (pt *painter) drawBar(bar *registry.Bar) error {
 	return nil
 }
 
-// writeSpans is one line of coloured runs. anchor is "" for a line that starts
+// writeSpans is one line of colored runs. anchor is "" for a line that starts
 // at x, or an SVG text-anchor for one that ends there.
 func (pt *painter) writeSpans(x, y int, anchor string, spans []registry.Span) error {
 	if anchor == "" {
@@ -361,7 +361,7 @@ func (pt *painter) writeSpans(x, y int, anchor string, spans []registry.Span) er
 	return nil
 }
 
-// drawSwatches is the colour strip along the bottom, the same in every frame.
+// drawSwatches is the color strip along the bottom, the same in every frame.
 func (pt *painter) drawSwatches(sw registry.Swatches) error {
 	label, err := pt.subst(sw.Label)
 	if err != nil {

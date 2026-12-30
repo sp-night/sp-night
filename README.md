@@ -7,8 +7,8 @@
 <h1 align="center">SP Night</h1>
 
 <p align="center">
-  <strong>The sodium lamp turns the whole city this colour.</strong><br>
-  A dark colour scheme with São Paulo as its reference — the sodium street lamp,<br>
+  <strong>The sodium lamp turns the whole city this color.</strong><br>
+  A dark color scheme with São Paulo as its reference — the sodium street lamp,<br>
   exposed concrete, the free span of the MASP, the drizzle before the rain.
 </p>
 
@@ -26,8 +26,8 @@
 
 This repository is the **contract** and the **tool**.
 
-The contract is two files: 29 named colours per flavour, and a role layer that
-says which colour means what. The tool turns a port's mapping into finished
+The contract is two files: 29 named colors per flavour, and a role layer that
+says which color means what. The tool turns a port's mapping into finished
 files, measures the palette against contrast floors, and refuses to build when it
 falls short.
 
@@ -38,11 +38,11 @@ adding a port, or retuning the palette.
 ## Three layers, one direction
 
 ```
-palette/sp_night.json     29 colours × 3 flavours — the only place a hex is written
+palette/sp_night.json     29 colors × 3 flavours — the only place a hex is written
         ↓
-palette/roles.json        every role names a palette key, never a colour
+palette/roles.json        every role names a palette key, never a color
         ↓
-sp-night/<app>            a mapping asks for a role, never a colour
+sp-night/<app>            a mapping asks for a role, never a color
 ```
 
 A worked example, from a Ghostty config key to a pixel:
@@ -130,7 +130,7 @@ nothing in the port having changed. It also makes the Renovate rule inert: every
 
 **No hex is chosen by hand.** Not in a theme file, not in a README table, not in
 a preview. The previews are synthetic SVGs drawn from the palette, so they cannot
-show a colour the user will not get.
+show a color the user will not get.
 
 **Contrast is a gate, not a promise.** 182 pairs per flavour, measured every
 build. The floor depends on what the surface is: `laje`, `vao` and `concreto`
@@ -144,8 +144,8 @@ cannot see this: two accents can clear AA comfortably and still be confused.
 A perceptually neighbouring pair (ΔE < 0.10 in Oklab) has to separate by
 lightness (ΔL ≥ 0.04).
 
-**Colour vision is measured, not gated.** Protanopia, deuteranopia and
-tritanopia are simulated and reported. Separating eight accents under colour
+**Color vision is measured, not gated.** Protanopia, deuteranopia and
+tritanopia are simulated and reported. Separating eight accents under color
 blindness, keeping the palette's character and clearing AA on a dark background
 is an overdetermined system — no popular theme solves all three. The number
 exists so the choice is deliberate.
@@ -177,9 +177,9 @@ spn readme     render a port's canonical README from the catalogue
 spn preview    draw the synthetic preview for each flavour
 spn entry      print a starter catalogue entry for a new port
 spn new        scaffold a new port repository
-spn lint       check that mappings ask for roles, not raw colours
+spn lint       check that mappings ask for roles, not raw colors
 spn pin        rewrite the engine version a mapping declares
-spn check      audit contrast, accent separation and colour vision
+spn check      audit contrast, accent separation and color vision
 spn palette    print the palette and the resolved role layer
 spn registry   list and validate the port catalogue
 spn version    print the tool version
@@ -197,12 +197,12 @@ palette gets retuned and measured before it ships.
 ## Layout
 
 ```
-palette/          the contract: colours, roles, schema
+palette/          the contract: colors, roles, schema
 registry/         the port catalogue, and the English prose every README shares
 cmd/spn/          the command line
-internal/color/   sRGB, WCAG, Oklab, Oklch, colour vision simulation
+internal/color/   sRGB, WCAG, Oklab, Oklch, color vision simulation
 internal/theme/   loading, validation, role resolution
-internal/audit/   contrast, accent separation, colour vision, KDE schemes
+internal/audit/   contrast, accent separation, color vision, KDE schemes
 internal/render/  frontmatter, template helpers, the roles-only lint
 internal/port/    README and preview generation, port scaffolding
 docs/             the spec, how to add a port, and the command reference

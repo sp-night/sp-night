@@ -1,5 +1,5 @@
 # Referência de comandos
-<!-- source: 6bc56498f253 -->
+<!-- source: c07bd3dfb941 -->
 
 ```
 spn <command> [flags]

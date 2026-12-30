@@ -29,7 +29,7 @@ jobs:
       # already-published ports and compares against the files users installed.
       - run: go test ./... -count=1
 
-      # Fails if any colour pair falls below its contrast floor.
+      # Fails if any color pair falls below its contrast floor.
       - name: contrast
         run: go run ./cmd/spn check -v --palette palette
 

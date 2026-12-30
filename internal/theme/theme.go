@@ -3,12 +3,12 @@
 //
 // Three layers, one direction:
 //
-//	palette   29 named colours per flavour — the only place a hex is written
-//	roles     every role names a palette key, never a colour
-//	ports     a template asks for a role, never a colour
+//	palette   29 named colors per flavour — the only place a hex is written
+//	roles     every role names a palette key, never a color
+//	ports     a template asks for a role, never a color
 //
 // Nothing here knows what a port looks like. It answers one question:
-// "for this flavour, what colour is this role?"
+// "for this flavour, what color is this role?"
 package theme
 
 import (
@@ -29,7 +29,7 @@ import (
 //
 // They live in sp_night.json rather than in this file because the website
 // vendors the contract and needs the same partition to publish it. Declared
-// here, the site had to re-type it, and a colour the contract declared but the
+// here, the site had to re-type it, and a color the contract declared but the
 // site's copy did not know about vanished from the published palette without a
 // single test failing.
 type Group struct {
@@ -68,7 +68,7 @@ func (p *Palette) GroupKeys(id string) []string {
 	return g.Keys
 }
 
-// AccentKeys and BrightKeys read the partition, so moving a colour between
+// AccentKeys and BrightKeys read the partition, so moving a color between
 // bands never requires editing a second list in the audit.
 func (p *Palette) AccentKeys() []string { return p.GroupKeys(GroupAccents) }
 func (p *Palette) BrightKeys() []string { return p.GroupKeys(GroupVivo) }
@@ -239,7 +239,7 @@ func parsePalette(data []byte) (*Palette, error) {
 		})
 	}
 
-	// Colour order comes from the first flavour; Validate proves the rest
+	// Color order comes from the first flavour; Validate proves the rest
 	// declare exactly the same keys.
 	if len(flavorIDs) > 0 {
 		var byID map[string]json.RawMessage
@@ -324,7 +324,7 @@ func (p *Palette) Validate() error {
 		return fmt.Errorf("sp_night.json: no flavors defined")
 	}
 	if len(p.Order) == 0 {
-		return fmt.Errorf("sp_night.json: no colours defined")
+		return fmt.Errorf("sp_night.json: no colors defined")
 	}
 
 	// The bands the audit addresses by name have to be there, or it would
@@ -339,27 +339,27 @@ func (p *Palette) Validate() error {
 			return fmt.Errorf("sp_night.json: group %q has no label", g.ID)
 		}
 		if len(g.Keys) == 0 {
-			return fmt.Errorf("sp_night.json: group %q lists no colours", g.ID)
+			return fmt.Errorf("sp_night.json: group %q lists no colors", g.ID)
 		}
 	}
 
-	// The bands must cover the declared colours exactly — no colour outside a
-	// band, no band naming a colour that no longer exists, nothing listed
-	// twice. This is the check that would have caught a colour added to the
+	// The bands must cover the declared colors exactly — no color outside a
+	// band, no band naming a color that no longer exists, nothing listed
+	// twice. This is the check that would have caught a color added to the
 	// palette and forgotten in the partition, which is how it disappears from
 	// everything that walks the groups.
 	var grouped []string
 	for _, g := range p.Groups {
 		for _, k := range g.Keys {
 			if slices.Contains(grouped, k) {
-				return fmt.Errorf("sp_night.json: colour %q is in more than one group", k)
+				return fmt.Errorf("sp_night.json: color %q is in more than one group", k)
 			}
 			grouped = append(grouped, k)
 		}
 	}
 	for _, k := range p.Order {
 		if !slices.Contains(grouped, k) {
-			return fmt.Errorf("sp_night.json: colour %q is in no group", k)
+			return fmt.Errorf("sp_night.json: color %q is in no group", k)
 		}
 	}
 	for _, k := range grouped {
@@ -378,23 +378,23 @@ func (p *Palette) Validate() error {
 		for _, k := range p.Order {
 			hex, ok := f.Colors[k]
 			if !ok {
-				return fmt.Errorf("flavor %q: missing colour %q", f.ID, k)
+				return fmt.Errorf("flavor %q: missing color %q", f.ID, k)
 			}
 			if _, err := color.ParseHex(hex); err != nil {
-				return fmt.Errorf("flavor %q, colour %q: %w", f.ID, k, err)
+				return fmt.Errorf("flavor %q, color %q: %w", f.ID, k, err)
 			}
 		}
 		for k := range f.Colors {
 			if !slices.Contains(p.Order, k) {
-				return fmt.Errorf("flavor %q: unknown colour %q", f.ID, k)
+				return fmt.Errorf("flavor %q: unknown color %q", f.ID, k)
 			}
 		}
 	}
 	return nil
 }
 
-// Validate proves every role points at a colour that exists. A role naming a
-// deleted colour is the one failure that would reach every port at once.
+// Validate proves every role points at a color that exists. A role naming a
+// deleted color is the one failure that would reach every port at once.
 func (r Roles) Validate(p *Palette) error {
 	if len(r) == 0 {
 		return fmt.Errorf("roles.json: no role groups defined")
@@ -415,7 +415,7 @@ func (r Roles) Resolve(f Flavor) (Resolved, error) {
 		for role, key := range roles {
 			hex, ok := f.Colors[key]
 			if !ok {
-				return nil, fmt.Errorf("role %s.%s points at colour %q, which flavor %q does not define",
+				return nil, fmt.Errorf("role %s.%s points at color %q, which flavor %q does not define",
 					group, role, key, f.ID)
 			}
 			g[role] = hex

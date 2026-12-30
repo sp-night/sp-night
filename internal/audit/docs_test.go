@@ -10,7 +10,7 @@ import (
 )
 
 // The counts in the prose are derived facts, and derived facts written by hand
-// drift. Adding fg_vivo to the palette meant editing "22 colours" in six places
+// drift. Adding fg_vivo to the palette meant editing "22 colors" in six places
 // across two repositories, and one of them — README.md's pair count — was still
 // wrong afterwards, with nothing to say so: the number is not wired to anything
 // that runs.
@@ -21,7 +21,7 @@ import (
 func TestTheDocsStateTheCountsTheCodeMeasures(t *testing.T) {
 	pal := mustLoad(t)
 
-	colours := len(pal.Order)
+	colors := len(pal.Order)
 	pairs := len(Flavor(pal, pal.Flavors[0]).Checks)
 
 	// Each pattern captures one number that has to equal one measurement. The
@@ -33,7 +33,7 @@ func TestTheDocsStateTheCountsTheCodeMeasures(t *testing.T) {
 		want    int
 		what    string
 	}{
-		{regexp.MustCompile(`(\d+) (?:named )?colours`), colours, "palette colours"},
+		{regexp.MustCompile(`(\d+) (?:named )?colors`), colors, "palette colors"},
 		{regexp.MustCompile(`(\d+) pairs`), pairs, "measured pairs"},
 	} {
 		for _, name := range []string{

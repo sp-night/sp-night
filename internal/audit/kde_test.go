@@ -58,7 +58,7 @@ func TestKDESchemesIgnoresOtherTargets(t *testing.T) {
 	}
 }
 
-// [Inactive] variants share a section's colours and are audited with it.
+// [Inactive] variants share a section's colors and are audited with it.
 func TestKDESchemesReadsInactiveVariants(t *testing.T) {
 	scheme := `[Colors:Window][Inactive]
 BackgroundNormal=21,23,35

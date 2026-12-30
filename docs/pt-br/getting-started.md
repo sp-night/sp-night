@@ -1,5 +1,5 @@
 # Primeiros passos
-<!-- source: c7ecc988413f -->
+<!-- source: d4a041ec632e -->
 
 Há dois caminhos. A maioria das pessoas quer um tema para um app que já usa, e para isso não precisa de ferramenta nenhuma. O restante quer criar um port ou reajustar a paleta, e é para isso que serve o `spn`.
 
@@ -56,7 +56,7 @@ Uma dependência, para YAML. A suíte de testes renderiza os mapeamentos dos por
 ## Ver a paleta
 
 ```sh
-spn palette            # every colour, per flavour
+spn palette            # every color, per flavour
 spn palette --roles    # what each role resolves to
 spn check -v           # the contrast audit, pair by pair
 ```

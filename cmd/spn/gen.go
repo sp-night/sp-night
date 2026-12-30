@@ -181,7 +181,7 @@ func runLint(args []string) error {
 	if total > 0 {
 		return fmt.Errorf("%d template rule violation(s)", total)
 	}
-	fmt.Printf("%d template(s) ask for roles, not colours\n", len(templates))
+	fmt.Printf("%d template(s) ask for roles, not colors\n", len(templates))
 	return nil
 }
 

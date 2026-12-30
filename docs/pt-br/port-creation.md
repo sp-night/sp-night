@@ -1,5 +1,5 @@
 # Criar um port
-<!-- source: 6ff717326d69 -->
+<!-- source: 5c3fab798bba -->
 
 Um port é um **mapeamento**, não uma cópia de cores: ele decide qual chave da configuração de um app recebe qual papel, e a ferramenta resolve o resto. Leia primeiro o [SPEC.md](SPEC.md), em especial a regra de que um mapeamento nunca referencia a paleta crua.
 
@@ -80,7 +80,7 @@ spn registry --registry registry/ports.yml --copy registry/copy.yml
 
 ```sh
 gh repo create sp-night/<slug> --public --license mit \
-  --description "🌃 SP Night for <App> — a dark colour scheme with São Paulo as its reference"
+  --description "🌃 SP Night for <App> — a dark color scheme with São Paulo as its reference"
 ```
 
 O commit inicial traz só o `LICENSE`. Clone-o ao lado dos outros e crie a estrutura:

@@ -1,6 +1,6 @@
 # Adding a port
 
-A port is a **mapping**, not a copy of colours: it decides which key of an app's
+A port is a **mapping**, not a copy of colors: it decides which key of an app's
 config gets which role, and the tool resolves the rest. Read
 [SPEC.md](SPEC.md) first — in particular the rule that a mapping never
 references the raw palette.
@@ -15,7 +15,7 @@ The canonical example is [`sp-night/ghostty`](https://github.com/sp-night/ghostt
 2. **Conventional Commits**, in English, lower case, no trailing period:
    `feat(themes):`, `docs(readme):`, `feat(ports):`, `ci:`, `test:`, `chore:`.
 3. **Never commit to `main` directly.** Branch → pull request → merge.
-4. **Public docs in English.** Colour and flavour names stay Portuguese — they
+4. **Public docs in English.** Color and flavour names stay Portuguese — they
    are the identity.
 5. **MIT** in every repository.
 
@@ -84,14 +84,14 @@ the rest, so a port never has to fake a gutter or a statusline span by span.
 
 `bar` is `{left: [spans], right: [spans]}` in the same span shape as the body;
 `cursor_line` is the 1-based body line the editor highlights. Each frame fits a
-fixed number of body lines above the colour strip (13 for a pane, 11 for the
+fixed number of body lines above the color strip (13 for a pane, 11 for the
 rest), and `spn registry` refuses a session that runs past it.
 
 ## 2 — Create the repository
 
 ```sh
 gh repo create sp-night/<slug> --public --license mit \
-  --description "🌃 SP Night for <App> — a dark colour scheme with São Paulo as its reference"
+  --description "🌃 SP Night for <App> — a dark color scheme with São Paulo as its reference"
 ```
 
 The initial commit carries only `LICENSE`. Clone it next to the others, then
@@ -106,7 +106,7 @@ catalogue, the six-line workflow, the Renovate config, and the editor settings.
 
 ## 3 — Write the mapping
 
-This is the only file a human writes. Ask for a role, never a colour:
+This is the only file a human writes. Ask for a role, never a color:
 
 ```
 ✗  background {{ .C.laje }}
@@ -182,7 +182,7 @@ hand, the change will disappear at the next sync without leaving a trace.
 ## Checklist
 
 - [ ] Listed in `registry/ports.yml` (start with `spn entry <slug>`), `spn registry` clean
-- [ ] `spn lint` clean — the mapping asks for roles, never colours
+- [ ] `spn lint` clean — the mapping asks for roles, never colors
 - [ ] `spn gen --check`, `spn readme --check`, `spn preview --check` all clean
 - [ ] Three flavours present (noite, garoa, jaragua)
 - [ ] Generated header points at this port's repository
@@ -195,4 +195,4 @@ hand, the change will disappear at the next sync without leaving a trace.
 That is a real finding, not a reason to reach for the palette. A missing role
 means the semantic layer has a hole — open an issue on this repository describing
 the key you could not map. Adding a role repaints every port that wants it;
-writing a colour into one mapping helps exactly one port and hides the gap.
+writing a color into one mapping helps exactly one port and hides the gap.
