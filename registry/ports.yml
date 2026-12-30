@@ -1079,9 +1079,22 @@ ports:
     key_label: "`colors.toml` key"
 
     install_guide: |-
-      An Omarchy theme is a directory in `~/.config/omarchy/themes/`, and its
-      `colors.toml` is the palette every app's colours are generated from. So the
-      flavour you pick is saved **as** `colors.toml`, in a folder named after it:
+      Clone the repository and pick a flavour:
+
+      ```sh
+      git clone https://github.com/sp-night/omarchy.git
+      cd omarchy
+      ./install.sh garoa
+      omarchy theme set sp-night-garoa
+      ```
+
+      That builds a theme folder in `~/.config/omarchy/themes/`. Omarchy colours the
+      whole desktop from its `colors.toml`, and the apps that have an SP Night port of
+      their own (foot, Ghostty, Alacritty, Kitty, Helix) get that port's file instead
+      of a generated one. It also links `~/.config/eza/theme.yml` to the current
+      theme, unless you already have one.
+
+      Only want the palette? It is a single file:
 
       ```sh
       mkdir -p ~/.config/omarchy/themes/sp-night-garoa
@@ -1089,25 +1102,14 @@ ports:
         https://raw.githubusercontent.com/sp-night/omarchy/main/themes/sp_night_garoa.toml
       ```
 
-      Garoa also has a wallpaper. Without one the theme still works, on whatever
-      background you add yourself:
-
-      ```sh
-      mkdir -p ~/.config/omarchy/themes/sp-night-garoa/backgrounds
-      curl -Lo ~/.config/omarchy/themes/sp-night-garoa/backgrounds/1-neblina.jpg \
-        https://raw.githubusercontent.com/sp-night/omarchy/main/backgrounds/garoa/1-neblina.jpg
-      ```
-
-      Then switch to it, from the theme menu or the terminal:
-
-      ```sh
-      omarchy theme set sp-night-garoa
-      ```
-
       > [!NOTE]
-      > `omarchy theme install` expects a repository that holds a single theme.
-      > This one holds three flavours, so copy the files as above instead.
+      > `omarchy theme install` expects a repository that holds a single theme, and
+      > drops terminal configs from it. Use the script instead.
 
+      A foot window that is already open keeps Omarchy's own cursor colour, so open a
+      new one after switching.
+
+      Garoa ships a wallpaper; for the other two, add your own to `backgrounds/`.
       The wallpaper is a photograph under its own licence, not MIT: see
       [the credits](https://github.com/sp-night/omarchy/blob/main/backgrounds/CREDITS.md).
 
@@ -1130,8 +1132,8 @@ ports:
       - key: "`lighter_background`"
         role: "`ui.panel`"
         meaning: raised surfaces are exposed concrete
-      - key: "`selection`"
-        role: "`ui.selection`"
+      - key: "`selection` / `selection_foreground`"
+        role: "`ui.selection` / `ui.fg`"
         meaning: "*vidro*, glass reflecting the street"
       - key: "`bright_foreground` / `light_foreground`"
         role: "`ui.fg_bright` / `ui.fg`"
